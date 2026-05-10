@@ -1,0 +1,2279 @@
+:root {
+  color-scheme: dark;
+  --bg: #08101d;
+  --panel: rgba(17, 29, 55, 0.92);
+  --panel-2: rgba(26, 42, 78, 0.88);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #fffaf1;
+  --muted: #ccd8f1;
+  --accent: #ffcf4a;
+  --accent-2: #73f0dd;
+  --good: #90f3b8;
+  --bad: #ff9a7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(115, 240, 221, 0.18), transparent 24%),
+    radial-gradient(circle at top right, rgba(255, 207, 74, 0.16), transparent 20%),
+    linear-gradient(180deg, #08101d 0%, #0f1a31 55%, #09111f 100%);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 207, 74, 0.08), transparent 0 22%),
+    radial-gradient(circle at 82% 18%, rgba(115, 240, 221, 0.08), transparent 0 18%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent 40%);
+  opacity: 0.9;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 18px 14px 40px;
+}
+
+.student-shell {
+  position: relative;
+  width: min(100%, 460px);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 20px 14px 40px;
+}
+
+.student-shell::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0 auto;
+  height: 180px;
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.08), rgba(115, 240, 221, 0));
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.dashboard-shell {
+  width: min(100%, 860px);
+}
+
+.hero-panel,
+.panel-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 18px;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+}
+
+.hero-panel::after,
+.panel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 35%, transparent 70%, rgba(115, 240, 221, 0.03));
+  pointer-events: none;
+}
+
+.hero-panel {
+  margin-bottom: 14px;
+  background:
+    linear-gradient(160deg, rgba(255, 207, 74, 0.14), rgba(115, 240, 221, 0.06) 36%, rgba(17, 29, 55, 0.92) 100%),
+    linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+
+.hero-prototype {
+  text-align: center;
+}
+
+.prototype-badge,
+.warehouse-avatar,
+.warehouse-lamp,
+.warehouse-zone-icon,
+.campus-avatar {
+  display: grid;
+  place-items: center;
+}
+
+.prototype-badge {
+  width: 82px;
+  height: 82px;
+  margin: 12px auto 0;
+  border-radius: 26px;
+  font-size: 36px;
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.22), rgba(115, 240, 221, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eyebrow,
+.subject-pill,
+.lesson-badge,
+.reward-pill,
+.tag-pill,
+.summary-step,
+.track-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+}
+
+.eyebrow,
+.lesson-badge,
+.tag-pill {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.subject-pill {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.lesson-filter-panel {
+  margin-top: 14px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.lesson-search-box {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lesson-search-box input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(8, 16, 29, 0.72);
+  color: var(--text);
+  padding: 12px 14px;
+  outline: none;
+}
+
+.lesson-search-box input::placeholder {
+  color: rgba(204, 216, 241, 0.68);
+}
+
+.lesson-filter-row {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.compact-row {
+  gap: 6px;
+}
+
+.top-gap {
+  margin-top: 14px;
+}
+
+.lesson-card {
+  width: 100%;
+  text-align: left;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.lesson-card.active {
+  border-color: rgba(255, 207, 74, 0.34);
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.1), rgba(255, 255, 255, 0.04));
+}
+
+.lesson-card:hover,
+.subject-pill:hover {
+  transform: translateY(-1px);
+}
+
+.track-pill.done {
+  background: rgba(144, 243, 184, 0.14);
+  color: var(--good);
+  border: 1px solid rgba(144, 243, 184, 0.24);
+}
+
+.subject-pill.active {
+  background: linear-gradient(135deg, var(--accent), #efbb1c);
+  color: #1c1c1c;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.hero-panel h1,
+.panel-card h2,
+.play-panel h3,
+.warehouse-hero h2,
+.measure-hero h2,
+.campus-hero h2,
+.supply-hero h2,
+.teacher-hero h2,
+.parent-hero h2,
+.admin-hero h2 {
+  margin: 10px 0 8px;
+}
+
+.hero-panel p,
+.panel-card p,
+.panel-card li,
+.panel-card small,
+.panel-head span,
+.warehouse-stat span,
+.warehouse-subtitle {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.panel-card {
+  margin-top: 14px;
+}
+
+.panel-head,
+.warehouse-topline,
+.warehouse-zone-head,
+.warehouse-hero-main,
+.campus-helper-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-head.compact {
+  margin-bottom: 10px;
+}
+
+.panel-head {
+  margin-bottom: 14px;
+}
+
+.subject-row,
+.tag-row,
+.summary-path-row,
+.action-row,
+.warehouse-track,
+.warehouse-zone-slots,
+.warehouse-standard-grid,
+.supply-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lesson-list,
+.task-stage-list,
+.warehouse-stats,
+.warehouse-items-grid,
+.warehouse-zone-list,
+.warehouse-result-grid,
+.measure-options-grid,
+.measure-piece-grid,
+.measure-stats,
+.campus-map-grid,
+.campus-nav-grid,
+.dashboard-grid-2,
+.dashboard-grid-3 {
+  display: grid;
+  gap: 10px;
+}
+
+.dashboard-grid-4 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.teacher-dashboard-shell {
+  width: min(100%, 1120px);
+}
+
+.test-lab-shell {
+  width: min(100%, 1120px);
+}
+
+.teacher-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.test-lab-hero {
+  background:
+    radial-gradient(circle at top right, rgba(255, 207, 74, 0.18), transparent 22%),
+    radial-gradient(circle at left center, rgba(115, 240, 221, 0.14), transparent 20%),
+    linear-gradient(160deg, rgba(26, 42, 78, 0.95), rgba(13, 21, 40, 0.96));
+}
+
+.test-lab-kpi-grid {
+  margin-top: 14px;
+}
+
+.test-kpi-card {
+  min-height: 120px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+}
+
+.test-stage-grid,
+.test-path-grid,
+.test-lesson-grid,
+.test-exclusive-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.test-stage-card,
+.test-path-card,
+.test-terminal-card,
+.test-exclusive-card,
+.test-subject-card {
+  min-height: 170px;
+}
+
+.test-terminal-grid {
+  align-items: stretch;
+}
+
+.admin-terminal-card {
+  min-height: 0;
+}
+
+
+.teacher-flow-chip-group,
+.teacher-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.teacher-flow-chip,
+.teacher-mini-pill,
+.teacher-status-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.teacher-flow-chip,
+.teacher-mini-pill {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.teacher-flow-chip.active {
+  background: rgba(255, 207, 74, 0.14);
+  border-color: rgba(255, 207, 74, 0.28);
+  color: var(--text);
+}
+
+.teacher-status-badge {
+  padding: 5px 10px;
+}
+
+.teacher-status-badge.ready {
+  background: rgba(144, 243, 184, 0.16);
+  color: var(--good);
+}
+
+.teacher-status-badge.showcase {
+  background: rgba(115, 240, 221, 0.14);
+  color: var(--accent-2);
+}
+
+.teacher-hero-stats,
+.teacher-class-grid {
+  margin-top: 14px;
+}
+
+.teacher-stat-card.accent-gold {
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.15), rgba(255, 255, 255, 0.04));
+}
+
+.teacher-stat-card.accent-cyan {
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.15), rgba(255, 255, 255, 0.04));
+}
+
+.teacher-stat-card.accent-green {
+  background: linear-gradient(180deg, rgba(144, 243, 184, 0.15), rgba(255, 255, 255, 0.04));
+}
+
+.teacher-stat-card.accent-coral {
+  background: linear-gradient(180deg, rgba(255, 154, 122, 0.15), rgba(255, 255, 255, 0.04));
+}
+
+.teacher-guide-grid,
+.teacher-main-grid,
+.teacher-bottom-grid,
+.teacher-student-focus {
+  display: grid;
+  gap: 14px;
+}
+
+.teacher-guide-ribbon,
+.teacher-stage-ribbon,
+.teacher-insight-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.teacher-guide-ribbon,
+.teacher-insight-bar {
+  margin-top: 14px;
+}
+
+.teacher-insight-card {
+  flex: 1;
+  min-width: 180px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.teacher-insight-card small,
+.teacher-insight-card span {
+  color: var(--muted);
+}
+
+.teacher-insight-card strong {
+  display: block;
+  margin: 6px 0;
+}
+
+.warehouse-upgraded-game .panel-card {
+  border-radius: 30px;
+}
+
+.warehouse-world-hero {
+  background:
+    radial-gradient(circle at top right, rgba(255, 207, 74, 0.22), transparent 24%),
+    radial-gradient(circle at left center, rgba(115, 240, 221, 0.14), transparent 18%),
+    linear-gradient(160deg, rgba(48, 31, 87, 0.96), rgba(17, 29, 55, 0.96));
+}
+
+.warehouse-world-main {
+  align-items: center;
+}
+
+.warehouse-chief-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  font-size: 38px;
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.22), rgba(255, 154, 122, 0.2));
+}
+
+.warehouse-world-kpis,
+.warehouse-mission-grid,
+.warehouse-knowledge-grid,
+.warehouse-misconception-grid,
+.warehouse-review-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.warehouse-world-kpis,
+.warehouse-mission-grid,
+.warehouse-review-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.warehouse-knowledge-grid,
+.warehouse-misconception-grid {
+  grid-template-columns: 1fr;
+}
+
+.warehouse-world-stat,
+.warehouse-knowledge-card,
+.warehouse-misconception-card,
+.warehouse-mission-card,
+.warehouse-review-card,
+.warehouse-result-card.upgraded {
+  min-height: 110px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px;
+}
+
+.warehouse-audio-bar,
+.warehouse-quest-track,
+.warehouse-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.warehouse-audio-bar {
+  margin-top: 14px;
+}
+
+.warehouse-audio-chip,
+.warehouse-mini-audio {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.warehouse-audio-chip {
+  padding: 8px 12px;
+}
+
+.warehouse-audio-chip.active {
+  background: rgba(255, 207, 74, 0.15);
+  border-color: rgba(255, 207, 74, 0.34);
+}
+
+.warehouse-mini-audio {
+  padding: 4px 10px;
+}
+
+.warehouse-knowledge-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.warehouse-quest-node {
+  flex: 1;
+  min-width: 76px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.warehouse-quest-node.active {
+  border-color: rgba(255, 207, 74, 0.4);
+  background: rgba(255, 207, 74, 0.12);
+}
+
+.warehouse-quest-node.done {
+  border-color: rgba(144, 243, 184, 0.35);
+  background: rgba(144, 243, 184, 0.12);
+}
+
+.warehouse-quest-icon {
+  margin-bottom: 6px;
+}
+
+.warehouse-layout.upgraded {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.warehouse-items-grid.upgraded {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.warehouse-zone-list.upgraded {
+  grid-template-columns: 1fr;
+}
+
+.warehouse-standard-grid.upgraded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.warehouse-standard.locked {
+  opacity: 0.4;
+}
+
+.warehouse-zone.upgraded small,
+.warehouse-item small,
+.warehouse-result-card.upgraded small {
+  color: var(--muted);
+}
+
+.warehouse-item small {
+  font-size: 11px;
+}
+
+.warehouse-stars.large {
+  font-size: 30px;
+}
+
+.course-premium-callout {
+  border-color: rgba(255, 207, 74, 0.3);
+  background: rgba(255, 207, 74, 0.08);
+}
+
+.warehouse-course-hero-card {
+  margin: 14px 0;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 207, 74, 0.22);
+  background:
+    radial-gradient(circle at top right, rgba(255, 207, 74, 0.2), transparent 24%),
+    radial-gradient(circle at left center, rgba(115, 240, 221, 0.14), transparent 20%),
+    linear-gradient(165deg, rgba(51, 35, 94, 0.96), rgba(19, 31, 58, 0.96));
+  padding: 16px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+}
+
+.warehouse-course-hero-top,
+.warehouse-course-reward-row,
+.warehouse-guided-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.warehouse-course-hero-top {
+  align-items: flex-start;
+}
+
+.warehouse-course-hero-card h3 {
+  margin: 10px 0 8px;
+  font-size: 24px;
+}
+
+.warehouse-course-hero-avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  font-size: 38px;
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.24), rgba(255, 154, 122, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.warehouse-course-goals-grid,
+.warehouse-guided-knowledge-grid,
+.warehouse-preview-grid,
+.warehouse-stage-brief-grid,
+.warehouse-mastery-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+.warehouse-course-goals-grid,
+.warehouse-guided-knowledge-grid {
+  margin-top: 14px;
+}
+
+.warehouse-course-goal-card,
+.warehouse-guided-knowledge-card,
+.warehouse-preview-card,
+.warehouse-stage-brief-card,
+.warehouse-mastery-card,
+.warehouse-hifi-note {
+  border-radius: 20px;
+}
+
+.warehouse-course-goal-card {
+  min-height: 110px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px;
+}
+
+.warehouse-course-reward-row {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.warehouse-departure-panel,
+.warehouse-mission-board,
+.warehouse-launch-panel {
+  margin-top: 14px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.warehouse-departure-panel {
+  border-color: rgba(255, 207, 74, 0.18);
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.warehouse-departure-topline,
+.warehouse-mission-board-top,
+.warehouse-launch-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.warehouse-departure-grid,
+.warehouse-mission-checklist {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+
+.warehouse-departure-card {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.warehouse-departure-card.active {
+  border-color: rgba(255, 207, 74, 0.35);
+  background: rgba(255, 207, 74, 0.12);
+}
+
+.warehouse-departure-badge,
+.warehouse-mission-state,
+.warehouse-launch-badge,
+.warehouse-check-item {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.warehouse-departure-badge,
+.warehouse-mission-state,
+.warehouse-launch-badge {
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.warehouse-departure-badge.ready,
+.warehouse-mission-state.ready,
+.warehouse-launch-badge.ready,
+.warehouse-check-item.done {
+  background: rgba(144, 243, 184, 0.14);
+  color: var(--good);
+  border-color: rgba(144, 243, 184, 0.26);
+}
+
+.warehouse-mission-board.ready {
+  border-color: rgba(144, 243, 184, 0.26);
+  background: linear-gradient(180deg, rgba(144, 243, 184, 0.1), rgba(255, 255, 255, 0.03));
+}
+
+.warehouse-check-item {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+}
+
+.warehouse-review-board,
+.warehouse-summary-review-card {
+  margin-top: 14px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.warehouse-review-board {
+  border-color: rgba(115, 240, 221, 0.2);
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.warehouse-review-board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.warehouse-review-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(115, 240, 221, 0.24);
+  background: rgba(115, 240, 221, 0.14);
+  color: var(--accent-2);
+  font-size: 12px;
+}
+
+.warehouse-review-checklist,
+.warehouse-review-reflection-grid,
+.warehouse-summary-review-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+
+.warehouse-review-reflection-card,
+.warehouse-summary-review-card {
+  border-radius: 20px;
+}
+
+.warehouse-review-reflection-card {
+  border: 1px solid rgba(115, 240, 221, 0.18);
+  background: rgba(115, 240, 221, 0.06);
+}
+
+.warehouse-summary-review-card {
+  border-color: rgba(255, 207, 74, 0.18);
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.warehouse-launch-panel {
+  justify-content: space-between;
+  border-color: rgba(255, 207, 74, 0.18);
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.warehouse-reward-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 207, 74, 0.18);
+  background: rgba(255, 207, 74, 0.1);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.warehouse-world-callout {
+  background:
+    radial-gradient(circle at right top, rgba(255, 207, 74, 0.18), transparent 35%),
+    rgba(255, 207, 74, 0.08);
+}
+
+.warehouse-guided-knowledge-card {
+  border: 1px solid rgba(115, 240, 221, 0.18);
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.warehouse-guided-topline {
+  margin-bottom: 8px;
+}
+
+.warehouse-guided-topline span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.warehouse-preview-card,
+.warehouse-stage-brief-card,
+.warehouse-mastery-card,
+.warehouse-hifi-note {
+  padding: 14px;
+}
+
+.warehouse-preview-card {
+  border: 1px solid rgba(115, 240, 221, 0.2);
+  background: rgba(115, 240, 221, 0.06);
+}
+
+.warehouse-stage-brief-card {
+  border: 1px solid rgba(255, 207, 74, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.warehouse-mastery-card {
+  border: 1px solid rgba(144, 243, 184, 0.18);
+  background: rgba(144, 243, 184, 0.06);
+}
+
+.warehouse-hifi-note {
+  margin-top: 12px;
+  border: 1px solid rgba(255, 207, 74, 0.2);
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+@media (min-width: 721px) {
+  .warehouse-course-goals-grid,
+  .warehouse-guided-knowledge-grid,
+  .warehouse-preview-grid,
+  .warehouse-stage-brief-grid,
+  .warehouse-mastery-grid,
+  .warehouse-departure-grid,
+  .warehouse-mission-checklist,
+  .warehouse-review-checklist,
+  .warehouse-review-reflection-grid,
+  .warehouse-summary-review-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .warehouse-world-kpis,
+  .warehouse-mission-grid,
+  .warehouse-review-grid,
+  .warehouse-standard-grid.upgraded {
+    grid-template-columns: 1fr;
+  }
+
+  .warehouse-course-hero-top,
+  .warehouse-guided-topline,
+  .warehouse-departure-topline,
+  .warehouse-mission-board-top,
+  .warehouse-launch-panel,
+  .warehouse-review-board-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.teacher-guide-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.teacher-main-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+}
+
+.teacher-bottom-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.teacher-filter-stack {
+  gap: 4px;
+}
+
+.teacher-filter-summary,
+.teacher-assignment-summary-card,
+.teacher-checklist-panel,
+.teacher-student-focus-card,
+.teacher-student-timeline {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.teacher-filter-summary,
+.teacher-assignment-controls,
+.teacher-lesson-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.teacher-assignment-controls {
+  margin-bottom: 14px;
+  flex-direction: column;
+}
+
+.teacher-control-block small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.teacher-lesson-grid,
+.teacher-followup-list,
+.teacher-preset-list,
+.teacher-assignment-list {
+  margin-top: 14px;
+}
+
+.teacher-guide-card,
+.teacher-preset-card,
+.teacher-class-card {
+  backdrop-filter: blur(10px);
+}
+
+.teacher-preset-card {
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.08), rgba(255, 255, 255, 0.04));
+}
+
+.teacher-lesson-card,
+.teacher-selected-card {
+  cursor: pointer;
+}
+
+.teacher-card-meta,
+.teacher-class-metrics {
+  margin-top: 10px;
+}
+
+.teacher-empty-note {
+  margin-top: 14px;
+}
+
+.teacher-student-card.risk-高 {
+  border-color: rgba(255, 154, 122, 0.35);
+  background: rgba(255, 154, 122, 0.08);
+}
+
+.teacher-student-card.risk-中 {
+  border-color: rgba(255, 207, 74, 0.35);
+  background: rgba(255, 207, 74, 0.08);
+}
+
+.admin-dashboard-shell {
+  width: min(100%, 1120px);
+}
+
+.admin-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.admin-flow-chip-group,
+.admin-guide-ribbon,
+.admin-lane-badge-row,
+.admin-insight-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-flow-chip,
+.admin-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-flow-chip.active {
+  background: rgba(173, 138, 255, 0.16);
+  border-color: rgba(173, 138, 255, 0.3);
+  color: var(--text);
+}
+
+.admin-hero-stats,
+.admin-insight-bar,
+.admin-guide-ribbon {
+  margin-top: 14px;
+}
+
+.admin-accent-violet {
+  background: linear-gradient(180deg, rgba(173, 138, 255, 0.16), rgba(255, 255, 255, 0.04));
+}
+
+.admin-accent-cyan {
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.16), rgba(255, 255, 255, 0.04));
+}
+
+.admin-accent-gold {
+  background: linear-gradient(180deg, rgba(255, 207, 74, 0.16), rgba(255, 255, 255, 0.04));
+}
+
+.admin-accent-coral {
+  background: linear-gradient(180deg, rgba(255, 154, 122, 0.16), rgba(255, 255, 255, 0.04));
+}
+
+.admin-guide-grid,
+.admin-handoff-grid,
+.admin-script-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-guide-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.admin-insight-card,
+.admin-handoff-card,
+.admin-script-card,
+.admin-guide-card,
+.admin-lane-card,
+.admin-subject-card,
+.admin-binding-card {
+  backdrop-filter: blur(10px);
+}
+
+.admin-insight-card {
+  flex: 1;
+  min-width: 220px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.admin-insight-card small,
+.admin-insight-card span {
+  color: var(--muted);
+}
+
+.admin-insight-card strong {
+  display: block;
+  margin: 6px 0;
+}
+
+.admin-mix-card.coverage-real {
+  background: linear-gradient(180deg, rgba(144, 243, 184, 0.14), rgba(255, 255, 255, 0.04));
+}
+
+.admin-mix-card.coverage-template {
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.14), rgba(255, 255, 255, 0.04));
+}
+
+.admin-mix-card.coverage-placeholder {
+  background: linear-gradient(180deg, rgba(255, 154, 122, 0.14), rgba(255, 255, 255, 0.04));
+}
+
+.dashboard-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.dashboard-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dashboard-lesson-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-filter-row {
+  margin-bottom: 14px;
+}
+
+.dashboard-filter-stack {
+  display: grid;
+  gap: 2px;
+}
+
+.compact-row {
+  gap: 6px;
+}
+
+.dashboard-meta-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.dashboard-meta-list span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-note {
+  margin-bottom: 14px;
+}
+
+.top-gap {
+  margin-top: 10px;
+}
+
+.lesson-card,
+.task-stage-card,
+.goal-block,
+.resume-note,
+.summary-panel,
+.play-panel,
+.prototype-stage-card,
+.warehouse-stage-card,
+.warehouse-standard,
+.warehouse-item,
+.warehouse-zone,
+.warehouse-result-card,
+.warehouse-stat,
+.measure-option,
+.measure-piece,
+.measure-target,
+.campus-cell,
+.campus-node,
+.campus-dir-btn,
+.supply-target-box,
+.supply-need-card {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lesson-card,
+.task-stage-card,
+.resume-note,
+.play-panel,
+.prototype-stage-card,
+.warehouse-stage-card,
+.warehouse-standard,
+.warehouse-item,
+.warehouse-zone,
+.warehouse-result-card,
+.warehouse-stat,
+.measure-option,
+.measure-piece,
+.measure-target,
+.campus-node,
+.campus-dir-btn,
+.supply-target-box,
+.supply-need-card {
+  padding: 14px;
+}
+
+.lesson-card,
+.task-stage-card,
+.warehouse-standard,
+.warehouse-item,
+.warehouse-zone,
+.measure-option,
+.measure-piece,
+.measure-target,
+.campus-dir-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.lesson-card.active,
+.task-stage-card.active,
+.warehouse-standard.active,
+.warehouse-item.active,
+.track-pill.active,
+.measure-option.active,
+.measure-piece.active,
+.campus-node.current {
+  border-color: rgba(255, 207, 74, 0.55);
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.16), rgba(255, 207, 74, 0.04));
+  box-shadow: 0 12px 28px rgba(255, 207, 74, 0.12);
+  transform: translateY(-1px);
+}
+
+.task-stage-card.done,
+.summary-step.done,
+.resume-note.success,
+.track-pill.done,
+.warehouse-item.placed,
+.measure-option.placed,
+.campus-node.done,
+.supply-need-card.ok {
+  border-color: rgba(144, 243, 184, 0.3);
+  background: rgba(144, 243, 184, 0.12);
+  color: var(--good);
+}
+
+.supply-need-card.more {
+  border-color: rgba(255, 158, 122, 0.3);
+  background: rgba(255, 158, 122, 0.12);
+}
+
+.campus-node.goal {
+  border-color: rgba(255, 207, 74, 0.45);
+  background: rgba(255, 207, 74, 0.12);
+}
+
+.task-stage-top,
+.warehouse-stage-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.task-stage-top h3,
+.goal-block h3,
+.prototype-stage-card strong,
+.warehouse-stage-card strong,
+.warehouse-zone strong,
+.warehouse-standard strong,
+.warehouse-item strong,
+.warehouse-result-card strong,
+.warehouse-stat strong,
+.measure-option strong,
+.measure-piece strong,
+.measure-target-label,
+.campus-node strong,
+.supply-need-card strong {
+  margin: 0 0 6px;
+  display: block;
+}
+
+.task-stage-top p,
+.stage-goal,
+.summary-copy,
+.resume-note,
+.prototype-stage-card p,
+.warehouse-stage-card p,
+.warehouse-zone p,
+.warehouse-standard small,
+.warehouse-item p,
+.warehouse-result-card span,
+.measure-target-hint,
+.campus-node span,
+.supply-need-card span {
+  margin: 0;
+}
+
+.reward-pill,
+.summary-step,
+.track-pill {
+  padding: 6px 10px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.goal-block {
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.goal-block ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.path-actions,
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.primary-btn,
+.secondary-btn {
+  flex: 1;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), #efbb1c);
+  color: #1c1c1c;
+  font-weight: 700;
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.resume-note,
+.summary-copy,
+.play-panel,
+.prototype-stage-card,
+.prototype-top-actions {
+  margin-top: 14px;
+}
+
+.template-game-shell .panel-head {
+  align-items: flex-start;
+}
+
+.template-game-shell .panel-head > div {
+  display: grid;
+  gap: 6px;
+}
+
+.lesson-adventure-shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 207, 74, 0.22), transparent 28%),
+    radial-gradient(circle at 92% 18%, rgba(115, 247, 255, 0.14), transparent 26%),
+    linear-gradient(150deg, rgba(18, 31, 45, 0.96), rgba(17, 22, 36, 0.98));
+}
+
+.lesson-adventure-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 76%);
+  pointer-events: none;
+}
+
+.lesson-adventure-shell > * {
+  position: relative;
+}
+
+.lesson-adventure-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.lesson-adventure-top h2 {
+  margin: 6px 0;
+}
+
+.lesson-adventure-top p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.lesson-adventure-score {
+  min-width: 92px;
+  padding: 14px;
+  border: 1px solid rgba(255, 207, 74, 0.32);
+  border-radius: 20px;
+  text-align: center;
+  background: rgba(255, 207, 74, 0.12);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.lesson-adventure-score strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.lesson-adventure-score span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lesson-adventure-map {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.adventure-node {
+  position: relative;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.adventure-node span {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+}
+
+.adventure-node::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.08));
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.adventure-node.active {
+  color: #1c1c1c;
+  border-color: rgba(255, 207, 74, 0.86);
+  background: linear-gradient(135deg, var(--accent), #ffb86c);
+  box-shadow: 0 16px 30px rgba(255, 207, 74, 0.18);
+}
+
+.adventure-node.done {
+  color: var(--text);
+  border-color: rgba(115, 247, 255, 0.42);
+  background: rgba(115, 247, 255, 0.13);
+}
+
+.adventure-node:hover {
+  transform: translateY(-1px);
+}
+
+.adventure-node:hover::after {
+  opacity: 1;
+}
+
+.lesson-adventure-progress {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lesson-adventure-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #73f7ff, var(--accent), #ffb86c);
+  transition: width 0.24s ease;
+}
+
+.lesson-adventure-challenge {
+  border-color: rgba(255, 207, 74, 0.26);
+  background: rgba(255, 207, 74, 0.08);
+}
+
+.lesson-activity-board {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.lesson-source-card,
+.lesson-focus-panel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lesson-source-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.05);
+}
+
+.lesson-source-card strong,
+.lesson-focus-panel strong {
+  display: block;
+  margin: 6px 0;
+}
+
+.lesson-source-card p,
+.lesson-trap-hint,
+.lesson-output-goal {
+  margin: 0;
+  color: var(--muted);
+}
+
+.lesson-source-lines {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lesson-source-lines button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.12);
+  text-align: left;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.lesson-source-lines button small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.lesson-source-lines button span {
+  display: block;
+}
+
+.lesson-source-lines button.active {
+  border-color: rgba(115, 247, 255, 0.54);
+  background: rgba(115, 247, 255, 0.11);
+}
+
+.lesson-source-lines button.matched {
+  border-color: rgba(255, 207, 74, 0.58);
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.12), rgba(115, 247, 255, 0.1));
+}
+
+.lesson-source-lines button:hover {
+  transform: translateY(-1px);
+}
+
+.lesson-focus-chips,
+.lesson-action-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lesson-focus-chips span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #10242c;
+  background: #73f7ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lesson-combo-sequence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 207, 74, 0.42);
+  background: rgba(255, 207, 74, 0.07);
+}
+
+.lesson-combo-sequence span {
+  min-height: 62px;
+  padding: 10px;
+  border-radius: 14px;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  line-height: 1.4;
+}
+
+.lesson-combo-sequence small {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  place-items: center;
+  border-radius: 999px;
+  color: #1c1c1c;
+  background: var(--accent);
+  font-weight: 900;
+}
+
+.lesson-combo-sequence span.active {
+  color: var(--text);
+  border-color: rgba(255, 207, 74, 0.58);
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.18), rgba(115, 247, 255, 0.1));
+}
+
+.lesson-evidence-match {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.evidence-match-row {
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(115, 247, 255, 0.16);
+  background: rgba(115, 247, 255, 0.06);
+}
+
+.evidence-match-row strong {
+  margin: 0 0 10px;
+}
+
+.evidence-match-row div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.evidence-match-row button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.evidence-match-row button.active {
+  color: #10242c;
+  border-color: rgba(115, 247, 255, 0.78);
+  background: #73f7ff;
+}
+
+.evidence-match-row button:hover {
+  transform: translateY(-1px);
+}
+
+.lesson-action-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lesson-action-track button {
+  min-height: 82px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.lesson-action-track button small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.lesson-action-track button span {
+  display: block;
+  line-height: 1.45;
+}
+
+.lesson-action-track button.active {
+  border-color: rgba(255, 207, 74, 0.76);
+  background: linear-gradient(135deg, rgba(255, 207, 74, 0.22), rgba(115, 247, 255, 0.1));
+  box-shadow: 0 14px 26px rgba(255, 207, 74, 0.12);
+}
+
+.lesson-action-track button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.lesson-action-track button:hover {
+  transform: translateY(-1px);
+}
+
+.lesson-action-track button:disabled:hover {
+  transform: none;
+}
+
+.lesson-trap-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lesson-trap-grid span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #ffd6d6;
+  background: rgba(255, 121, 121, 0.1);
+  border: 1px solid rgba(255, 121, 121, 0.16);
+  font-size: 12px;
+}
+
+.lesson-trap-hint {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: #ffd6d6;
+  background: rgba(255, 121, 121, 0.1);
+}
+
+.lesson-output-goal {
+  margin-top: 10px;
+}
+
+.lesson-activity-board.combo .lesson-focus-panel {
+  border-color: rgba(255, 207, 74, 0.24);
+}
+
+.lesson-activity-board.evidence .lesson-source-card {
+  border-color: rgba(115, 247, 255, 0.28);
+}
+
+.lesson-activity-board.sort .lesson-action-track button,
+.lesson-activity-board.route .lesson-action-track button,
+.lesson-activity-board.build .lesson-action-track button {
+  min-height: 96px;
+}
+
+.adventure-choice {
+  text-align: left;
+}
+
+.adventure-choice small {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.adventure-choice.correct {
+  border-color: rgba(115, 247, 255, 0.54);
+  background: rgba(115, 247, 255, 0.11);
+}
+
+.adventure-choice.correct small {
+  color: #10242c;
+  background: #73f7ff;
+}
+
+.adventure-choice.wrong {
+  border-color: rgba(255, 121, 121, 0.48);
+  background: rgba(255, 121, 121, 0.09);
+}
+
+.adventure-choice.wrong small {
+  color: #2c1212;
+  background: #ffabab;
+}
+
+.adventure-choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.prototype-meta-row,
+.hero-stats-row {
+  justify-content: center;
+}
+
+.prototype-intro-card,
+.prototype-return-card {
+  overflow: hidden;
+}
+
+.subject-pill:hover,
+.lesson-card:hover,
+.task-stage-card:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.measure-option:hover,
+.measure-piece:hover,
+.campus-dir-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn:hover {
+  box-shadow: 0 12px 24px rgba(255, 207, 74, 0.18);
+}
+
+.secondary-btn:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+}
+
+.task-stage-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+  box-shadow: none;
+}
+
+.task-stage-card:disabled:hover {
+  transform: none;
+}
+
+.warehouse-game,
+.measure-game,
+.campus-game,
+.supply-game {
+  display: grid;
+  gap: 14px;
+}
+
+.warehouse-hero {
+  background: linear-gradient(135deg, rgba(255, 200, 87, 0.14), rgba(115, 247, 255, 0.08));
+}
+
+.measure-hero {
+  background: linear-gradient(135deg, rgba(255, 179, 109, 0.16), rgba(103, 244, 230, 0.08));
+}
+
+.campus-hero {
+  background: linear-gradient(135deg, rgba(255, 188, 106, 0.16), rgba(92, 221, 255, 0.08));
+}
+
+.supply-hero {
+  background: linear-gradient(135deg, rgba(255, 181, 93, 0.16), rgba(124, 236, 160, 0.08));
+}
+
+.teacher-hero {
+  background: linear-gradient(135deg, rgba(255, 205, 113, 0.16), rgba(108, 188, 255, 0.08));
+}
+
+.parent-hero {
+  background: linear-gradient(135deg, rgba(255, 166, 178, 0.16), rgba(126, 230, 207, 0.08));
+}
+
+.admin-hero {
+  background: linear-gradient(135deg, rgba(173, 138, 255, 0.16), rgba(116, 221, 255, 0.08));
+}
+
+.teacher-dashboard-shell {
+  width: min(100%, 920px);
+}
+
+.teacher-kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.teacher-kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 55%);
+  pointer-events: none;
+}
+
+.teacher-guidance-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-kpi-card,
+.admin-mix-card,
+.admin-delivery-card,
+.admin-subject-card,
+.admin-binding-card,
+.admin-lane-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-kpi-card::before,
+.admin-mix-card::before,
+.admin-delivery-card::before,
+.admin-subject-card::before,
+.admin-binding-card::before,
+.admin-lane-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 55%);
+  pointer-events: none;
+}
+
+.admin-mix-card.coverage-real {
+  border-color: rgba(144, 243, 184, 0.28);
+  background: linear-gradient(180deg, rgba(144, 243, 184, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.admin-mix-card.coverage-template {
+  border-color: rgba(115, 240, 221, 0.28);
+  background: linear-gradient(180deg, rgba(115, 240, 221, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.admin-mix-card.coverage-placeholder {
+  border-color: rgba(255, 154, 122, 0.28);
+  background: linear-gradient(180deg, rgba(255, 154, 122, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.admin-subject-grid,
+.admin-binding-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-priority-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .dashboard-grid-2,
+  .dashboard-grid-3,
+  .dashboard-lesson-list,
+  .admin-subject-grid,
+  .admin-binding-grid,
+  .admin-priority-grid,
+  .teacher-guidance-grid,
+  .warehouse-stats,
+  .warehouse-items-grid,
+  .warehouse-result-grid,
+  .measure-stats,
+  .warehouse-layout,
+  .measure-layout-grid,
+  .warehouse-standard-grid,
+  .measure-options-grid,
+  .measure-piece-grid,
+  .campus-map-grid,
+  .campus-nav-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.warehouse-avatar,
+.warehouse-lamp,
+.campus-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 28px;
+}
+
+.warehouse-stats,
+.warehouse-items-grid,
+.warehouse-result-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.measure-stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.warehouse-layout,
+.measure-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.warehouse-standard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.measure-options-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.measure-piece-grid,
+.campus-nav-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.campus-map-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.warehouse-subtitle {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.warehouse-standard:disabled,
+.warehouse-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.warehouse-standard-emoji,
+.warehouse-item-emoji {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.warehouse-zone-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.warehouse-zone-slots,
+.supply-slots {
+  margin-top: 10px;
+  min-height: 34px;
+  align-items: center;
+}
+
+.warehouse-zone-slots span,
+.supply-slots span {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.warehouse-zone-slots small,
+.measure-target-hint,
+.campus-node span,
+.supply-need-card span {
+  color: var(--muted);
+}
+
+.measure-target,
+.supply-target-box {
+  min-height: 220px;
+  position: relative;
+}
+
+.measure-piece-box {
+  margin-top: 14px;
+}
+
+.measure-meter {
+  margin-top: 16px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.measure-fit-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffb36d, #67f4e6);
+}
+
+.measure-fit-bar.short {
+  background: linear-gradient(90deg, #ff8d6d, #ffb36d);
+}
+
+.measure-fit-bar.long {
+  background: linear-gradient(90deg, #a47dff, #ff8d6d);
+}
+
+.warehouse-result-card.compact {
+  display: inline-block;
+}
+
+.campus-cell {
+  min-height: 92px;
+  border-style: dashed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.campus-node {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.campus-dir-btn.off {
+  opacity: 0.35;
+}
+
+.app-shell-nav {
+  margin-bottom: 18px;
+}
+
+.standalone-app-header {
+  margin-bottom: 18px;
+}
+
+.standalone-app-header h2 {
+  margin: 8px 0 0;
+}
+
+.hero-stats-row {
+  margin-top: 14px;
+}
+
+.lesson-card-topline {
+  align-items: flex-start;
+}
+
+.overview-meta-card {
+  margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+  .dashboard-grid-4,
+  .teacher-guide-grid,
+  .teacher-main-grid,
+  .teacher-bottom-grid,
+  .admin-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-hero-top,
+  .teacher-filter-summary,
+  .teacher-insight-bar,
+  .admin-hero-top,
+  .admin-insight-bar {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-grid-2,
+  .dashboard-grid-3,
+  .dashboard-grid-4,
+  .dashboard-lesson-list {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-adventure-top {
+    flex-direction: column;
+  }
+
+  .lesson-adventure-score {
+    width: 100%;
+  }
+
+  .lesson-adventure-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lesson-activity-board,
+  .lesson-action-track,
+  .lesson-combo-sequence {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .warehouse-layout,
+  .measure-layout-grid,
+  .warehouse-standard-grid,
+  .warehouse-stats,
+  .measure-stats,
+  .warehouse-items-grid,
+  .warehouse-result-grid,
+  .measure-options-grid,
+  .measure-piece-grid,
+  .campus-map-grid,
+  .campus-nav-grid {
+    grid-template-columns: 1fr;
+  }
+}

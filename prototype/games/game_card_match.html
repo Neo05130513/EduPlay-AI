@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🃏 翻牌配对 - EduPlay AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px; padding-bottom: 20px;
+        }
+        .back-btn {
+            position: fixed; top: 20px; left: 20px;
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.2);
+            border: none; border-radius: 50%;
+            color: white; font-size: 20px; cursor: pointer; z-index: 100;
+        }
+        .header {
+            text-align: center; color: white; margin-bottom: 20px; width: 100%; max-width: 400px;
+        }
+        .header h1 { font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .score-board { display: flex; gap: 16px; justify-content: center; margin-top: 10px; }
+        .score-item { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 14px; }
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 360px;
+            width: 100%;
+        }
+        .card {
+            aspect-ratio: 1;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.4s;
+        }
+        .card.flipped { transform: rotateY(180deg); }
+        .card.matched { animation: matchPulse 0.5s; }
+        .card.wrong { animation: wrongShake 0.5s; }
+        @keyframes matchPulse { 0%, 100% { transform: rotateY(180deg) scale(1); } 50% { transform: rotateY(180deg) scale(1.1); } }
+        @keyframes wrongShake { 0%, 100% { transform: rotateY(180deg) translateX(0); } 25%, 75% { transform: rotateY(180deg) translateX(-8px); } }
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+        .card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .card-front::after { content: "？"; font-size: 36px; opacity: 0.5; }
+        .card-back {
+            background: white; transform: rotateY(180deg);
+            flex-direction: column; gap: 2px;
+        }
+        .card-back .char { font-size: 32px; color: #333; font-weight: bold; }
+        .card-back .hint { font-size: 10px; color: #888; }
+        .card.matched .card-back { background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%); }
+        .card.matched .card-back .char,
+        .card.matched .card-back .hint { color: white; }
+        .progress-bar { width: 100%; max-width: 360px; height: 8px; background: rgba(255,255,255,0.3); border-radius: 4px; margin: 16px 0; overflow: hidden; }
+        .progress-bar .fill { height: 100%; background: white; transition: width 0.3s; }
+        .status-text { color: white; font-size: 14px; text-align: center; }
+        .complete-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .complete-overlay.show { opacity: 1; pointer-events: auto; }
+        .complete-overlay .emoji { font-size: 80px; margin-bottom: 20px; }
+        .complete-overlay h2 { font-size: 32px; color: white; margin-bottom: 10px; }
+        .complete-overlay .score { font-size: 24px; color: #4caf50; }
+        .complete-overlay button {
+            margin-top: 30px; padding: 16px 40px;
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            color: white; border: none; border-radius: 16px;
+            font-size: 18px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">←</button>
+    
+    <div class="header">
+        <h1>🃏 翻牌配对</h1>
+        <div class="score-board">
+            <div class="score-item">⭐ <span id="score">0</span></div>
+            <div class="score-item">⏱️ <span id="time">0</span>秒</div>
+            <div class="score-item">📊 <span id="moves">0</span>步</div>
+        </div>
+    </div>
+    
+    <div class="progress-bar"><div class="fill" id="progress" style="width: 0%"></div></div>
+    
+    <div class="game-grid" id="gameGrid"></div>
+    
+    <div class="status-text">找出字和它的拼音配对</div>
+    
+    <div class="complete-overlay" id="completeOverlay">
+        <div class="emoji">🎉</div>
+        <h2>恭喜通关！</h2>
+        <div class="score">用时 <span id="finalTime">0</span> 秒</div>
+        <div class="score">步数 <span id="finalMoves">0</span></div>
+        <button onclick="goBack()">返回继续 🔄</button>
+    </div>
+
+    <script src="lesson_data_loader.js"></script>
+    <script>
+        const fallbackCardData = [
+            { char: "天", pinyin: "tiān", hint: "天空" },
+            { char: "地", pinyin: "dì", hint: "大地" },
+            { char: "人", pinyin: "rén", hint: "人类" },
+            { char: "日", pinyin: "rì", hint: "太阳" },
+            { char: "月", pinyin: "yuè", hint: "月亮" },
+            { char: "水", pinyin: "shuǐ", hint: "流水" },
+            { char: "火", pinyin: "huǒ", hint: "火焰" },
+            { char: "山", pinyin: "shān", hint: "高山" },
+        ];
+        
+        let cardData = [];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let score = 0;
+        let moves = 0;
+        let startTime = 0;
+        let timerInterval = null;
+        let canFlip = true;
+        
+        function loadGameData() {
+            const lessonData = LessonDataLoader.loadLessonFromSession();
+            if (lessonData && lessonData.chars && lessonData.chars.length > 0) {
+                return lessonData.chars.slice(0, 8).map(c => ({
+                    char: c.char,
+                    pinyin: c.pinyin,
+                    hint: c.meaning || c.char
+                }));
+            }
+            return fallbackCardData;
+        }
+        
+        function initGame() {
+            cardData = loadGameData();
+            matchedPairs = 0;
+            moves = 0;
+            score = 0;
+            flippedCards = [];
+            canFlip = true;
+            document.getElementById("score").textContent = "0";
+            document.getElementById("moves").textContent = "0";
+            document.getElementById("progress").style.width = "0%";
+            document.getElementById("completeOverlay").classList.remove("show");
+            
+            const selectedData = shuffle([...cardData]).slice(0, Math.min(6, cardData.length));
+            cards = [];
+            
+            selectedData.forEach(item => {
+                cards.push({ ...item, type: "char", id: item.char + "_char" });
+                cards.push({ ...item, type: "pinyin", id: item.char + "_pinyin" });
+            });
+            
+            cards = shuffle(cards);
+            
+            const grid = document.getElementById("gameGrid");
+            grid.innerHTML = "";
+            
+            cards.forEach((card, index) => {
+                const cardEl = document.createElement("div");
+                cardEl.className = "card";
+                cardEl.dataset.index = index;
+                cardEl.dataset.id = card.id;
+                cardEl.dataset.type = card.type;
+                cardEl.dataset.char = card.char;
+                
+                const displayText = card.type === "char" ? card.char : card.pinyin;
+                cardEl.innerHTML = `
+                    <div class="card-face card-front"></div>
+                    <div class="card-face card-back">
+                        <div class="char">${displayText}</div>
+                        <div class="hint">${card.type === "char" ? card.hint : card.hint}</div>
+                    </div>
+                `;
+                
+                cardEl.onclick = () => flipCard(cardEl);
+                
+                grid.appendChild(cardEl);
+            });
+            
+            startTime = Date.now();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+        
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+        
+        function flipCard(cardEl) {
+            if (!canFlip) return;
+            if (cardEl.classList.contains("flipped")) return;
+            if (cardEl.classList.contains("matched")) return;
+            if (flippedCards.length >= 2) return;
+            
+            cardEl.classList.add("flipped");
+            flippedCards.push(cardEl);
+            
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById("moves").textContent = moves;
+                canFlip = false;
+                checkMatch();
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const char1 = card1.dataset.char;
+            const char2 = card2.dataset.char;
+            const type1 = card1.dataset.type;
+            const type2 = card2.dataset.type;
+            
+            const isMatch = char1 === char2 && type1 !== type2;
+            
+            if (isMatch) {
+                score += 20;
+                document.getElementById("score").textContent = score;
+                
+                card1.classList.add("matched");
+                card2.classList.add("matched");
+                
+                matchedPairs++;
+                const progress = (matchedPairs / 6) * 100;
+                document.getElementById("progress").style.width = progress + "%";
+                
+                flippedCards = [];
+                canFlip = true;
+                
+                if (matchedPairs === Math.min(6, cardData.length)) {
+                    setTimeout(showComplete, 500);
+                }
+            } else {
+                card1.classList.add("wrong");
+                card2.classList.add("wrong");
+                
+                setTimeout(() => {
+                    card1.classList.remove("flipped", "wrong");
+                    card2.classList.remove("flipped", "wrong");
+                    flippedCards = [];
+                    canFlip = true;
+                }, 1000);
+            }
+        }
+        
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById("time").textContent = elapsed;
+        }
+        
+        function showComplete() {
+            clearInterval(timerInterval);
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            
+            document.getElementById("finalTime").textContent = elapsed;
+            document.getElementById("finalMoves").textContent = moves;
+            document.getElementById("completeOverlay").classList.add("show");
+        }
+        
+        function restartGame() {
+            initGame();
+        }
+        
+        function goBack() {
+            const gameResult = {
+                type: 'gameComplete',
+                completed: true,
+                success: true,
+                gameIndex: matchedPairs,
+                score: score,
+                timestamp: Date.now()
+            };
+            sessionStorage.setItem('gameResult', JSON.stringify(gameResult));
+            window.location.href = '../student_today_tasks.html';
+        }
+        
+        function goBack() {
+            const gameResult = {
+                type: 'gameComplete',
+                completed: true,
+                success: false,
+                gameIndex: matchedPairs,
+                timestamp: Date.now()
+            };
+            sessionStorage.setItem('gameResult', JSON.stringify(gameResult));
+            window.location.href = '../student_today_tasks.html';
+        }
+        
+        initGame();
+    </script>
+</body>
+</html>

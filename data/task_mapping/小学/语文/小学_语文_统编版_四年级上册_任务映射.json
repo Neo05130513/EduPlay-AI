@@ -1,0 +1,2357 @@
+{
+  "stage": "小学",
+  "subject": "语文",
+  "version": "统编版",
+  "grade": "四年级",
+  "term": "上册",
+  "textbook_path": "教材/小学/1.小学语文电子版教材（统编版）/7.小学语文四年级（上）册（统编版）/7.义务教育教科书·语文四年级上册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "识字写字",
+      "朗读积累",
+      "阅读理解",
+      "表达迁移"
+    ],
+    "recommended_mechanics": [
+      "知识沙盒城市",
+      "AI学习分身",
+      "双时空任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按单课布置",
+      "按单元布置",
+      "按课型筛选布置"
+    ],
+    "parent_actions": [
+      "亲子共读",
+      "朗读打卡",
+      "复述陪练"
+    ],
+    "grade_stage": "middle"
+  },
+  "modules": [
+    {
+      "index": 1,
+      "title": "第一单元",
+      "lesson_count": 9,
+      "lessons": [
+        "1 观潮",
+        "2 走月亮",
+        "3* 现代诗二首",
+        "秋晚的江上",
+        "花牛歌",
+        "4* 繁星",
+        "口语交际：我们与环境",
+        "习作：推荐一个好地方",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "第二单元",
+      "lesson_count": 6,
+      "lessons": [
+        "5 一个豆荚里的五粒豆",
+        "6 夜间飞行的秘密",
+        "7 呼风唤雨的世纪",
+        "8* 蝴蝶的家",
+        "习作：我的家人",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "第三单元",
+      "lesson_count": 9,
+      "lessons": [
+        "9 古诗三首",
+        "暮江吟",
+        "题西林壁",
+        "雪梅",
+        "10 爬山虎的脚",
+        "11 蟋蟀的住宅",
+        "口语交际：爱护眼睛，保护视力",
+        "习作：写观察日记",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "第四单元",
+      "lesson_count": 7,
+      "lessons": [
+        "12 盘古开天地",
+        "13 精卫填海",
+        "14 普罗米修斯",
+        "15* 女娲补天",
+        "习作：我和 过一天",
+        "语文园地",
+        "快乐读书吧：很久很久以前"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "第五单元",
+      "lesson_count": 5,
+      "lessons": [
+        "16 麻雀",
+        "17 爬天都峰",
+        "习作例文：我家的杏熟了",
+        "小木船",
+        "习作：生活万花筒"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "第六单元",
+      "lesson_count": 6,
+      "lessons": [
+        "18 牛和鹅",
+        "19 一只窝囊的大老虎",
+        "20 陀螺",
+        "口语交际：安慰",
+        "习作：记一次游戏",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "第七单元",
+      "lesson_count": 9,
+      "lessons": [
+        "21 古诗三首",
+        "凉州词",
+        "出塞",
+        "夏日绝句",
+        "22 为中华之崛起而读书",
+        "23* 梅兰芳蓄须",
+        "24* 延安，我把你追寻",
+        "习作：写信",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "第八单元",
+      "lesson_count": 8,
+      "lessons": [
+        "25 王戎不取道旁李",
+        "26 西门豹治邺",
+        "27* 故事二则",
+        "扁鹊治病",
+        "纪昌学射",
+        "口语交际：讲历史人物故事",
+        "习作：我的心儿怦怦跳",
+        "语文园地"
+      ]
+    }
+  ],
+  "task_cards": [
+    {
+      "task_id": "语文-四年级-上册-M01-L01",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "1 观潮",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“1 观潮”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L02",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "2 走月亮",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“2 走月亮”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L03",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "3* 现代诗二首",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“3* 现代诗二首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L04",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "秋晚的江上",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“秋晚的江上”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L05",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "花牛歌",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“花牛歌”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L06",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "4* 繁星",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“4* 繁星”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L07",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "口语交际：我们与环境",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：我们与环境”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L08",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "习作：推荐一个好地方",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：推荐一个好地方”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M01-L09",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M02-L01",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "5 一个豆荚里的五粒豆",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“5 一个豆荚里的五粒豆”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M02-L02",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "6 夜间飞行的秘密",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“6 夜间飞行的秘密”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M02-L03",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "7 呼风唤雨的世纪",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“7 呼风唤雨的世纪”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M02-L04",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "8* 蝴蝶的家",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“8* 蝴蝶的家”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M02-L05",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "习作：我的家人",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：我的家人”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M02-L06",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L01",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "9 古诗三首",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“9 古诗三首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L02",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "暮江吟",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“暮江吟”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L03",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "题西林壁",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“题西林壁”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L04",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "雪梅",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“雪梅”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L05",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "10 爬山虎的脚",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“10 爬山虎的脚”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L06",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "11 蟋蟀的住宅",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“11 蟋蟀的住宅”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L07",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "口语交际：爱护眼睛，保护视力",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：爱护眼睛，保护视力”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L08",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "习作：写观察日记",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：写观察日记”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M03-L09",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L01",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "12 盘古开天地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“12 盘古开天地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L02",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "13 精卫填海",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“13 精卫填海”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L03",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "14 普罗米修斯",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“14 普罗米修斯”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L04",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "15* 女娲补天",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“15* 女娲补天”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L05",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "习作：我和 过一天",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：我和 过一天”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L06",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M04-L07",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "快乐读书吧：很久很久以前",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读",
+        "拓展"
+      ],
+      "completion_signal": "完成“快乐读书吧：很久很久以前”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M05-L01",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "16 麻雀",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“16 麻雀”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M05-L02",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "17 爬天都峰",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“17 爬天都峰”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M05-L03",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "习作例文：我家的杏熟了",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作例文：我家的杏熟了”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M05-L04",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "小木船",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“小木船”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M05-L05",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "习作：生活万花筒",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：生活万花筒”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M06-L01",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "18 牛和鹅",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“18 牛和鹅”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M06-L02",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "19 一只窝囊的大老虎",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“19 一只窝囊的大老虎”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M06-L03",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "20 陀螺",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“20 陀螺”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M06-L04",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "口语交际：安慰",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：安慰”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M06-L05",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "习作：记一次游戏",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：记一次游戏”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M06-L06",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L01",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "21 古诗三首",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“21 古诗三首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L02",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "凉州词",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“凉州词”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L03",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "出塞",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“出塞”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L04",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "夏日绝句",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“夏日绝句”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L05",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "22 为中华之崛起而读书",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“22 为中华之崛起而读书”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L06",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "23* 梅兰芳蓄须",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“23* 梅兰芳蓄须”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L07",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "24* 延安，我把你追寻",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“24* 延安，我把你追寻”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L08",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "习作：写信",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：写信”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M07-L09",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L01",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "25 王戎不取道旁李",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“25 王戎不取道旁李”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L02",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "26 西门豹治邺",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“26 西门豹治邺”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L03",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "27* 故事二则",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“27* 故事二则”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L04",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "扁鹊治病",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“扁鹊治病”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L05",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "纪昌学射",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“纪昌学射”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L06",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "口语交际：讲历史人物故事",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：讲历史人物故事”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L07",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "习作：我的心儿怦怦跳",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：我的心儿怦怦跳”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-四年级-上册-M08-L08",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "四年级",
+      "term": "上册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    }
+  ]
+}

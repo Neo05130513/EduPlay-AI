@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>📝 词语排列大师 - EduPlay AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px; padding-bottom: 100px;
+        }
+        .back-btn {
+            position: fixed; top: 20px; left: 20px;
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.2);
+            border: none; border-radius: 50%;
+            color: white; font-size: 20px; cursor: pointer; z-index: 100;
+        }
+        .header {
+            text-align: center; color: white; margin-bottom: 20px; width: 100%; max-width: 400px;
+        }
+        .header h1 { font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .score-board { display: flex; gap: 16px; justify-content: center; margin-top: 10px; }
+        .score-item { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 14px; }
+        .game-container {
+            background: white; border-radius: 24px; padding: 24px;
+            width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .progress-bar { width: 100%; height: 6px; background: #e0e0e0; border-radius: 3px; margin-bottom: 20px; overflow: hidden; }
+        .progress-bar .fill { height: 100%; background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%); transition: width 0.3s; }
+        .listen-section { text-align: center; margin-bottom: 20px; }
+        .listen-btn {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border: none; color: white;
+            font-size: 40px; cursor: pointer;
+            box-shadow: 0 8px 24px rgba(17, 153, 142, 0.4); transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .listen-btn:active { transform: scale(0.95); }
+        .listen-btn.playing { animation: pulse 0.8s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .hint-text { color: #666; font-size: 14px; margin-top: 12px; }
+        .instruction { text-align: center; color: #888; font-size: 14px; margin-bottom: 16px; }
+        .word-display {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            min-height: 70px; padding: 16px; background: #f5f5f5;
+            border-radius: 16px; margin-bottom: 16px;
+        }
+        .word-char {
+            width: 50px; height: 50px;
+            background: white; border: 3px solid #ddd; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .word-char.selected { border-color: #11998e; background: #e8f5f3; transform: scale(0.95); opacity: 0.5; }
+        .word-char.correct { border-color: #4caf50; background: #e8f5e9; }
+        .answer-area {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            min-height: 70px; padding: 16px; background: #e8f5f3;
+            border-radius: 16px; border: 3px dashed #11998e; margin-bottom: 16px;
+        }
+        .answer-char {
+            width: 50px; height: 50px;
+            background: white; border: 3px solid #11998e; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; cursor: pointer; transition: all 0.2s;
+        }
+        .answer-char.filled { background: #e8f5f3; }
+        .answer-char.correct { border-color: #4caf50; background: #e8f5e9; animation: correctPop 0.5s; }
+        .answer-char.wrong { border-color: #f44336; background: #ffebee; animation: shake 0.5s; }
+        @keyframes correctPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-8px); } }
+        .check-btn {
+            width: 100%; padding: 14px; background: #11998e; color: white;
+            border: none; border-radius: 14px; font-size: 16px;
+            cursor: pointer; opacity: 0.4; pointer-events: none; transition: all 0.2s;
+        }
+        .check-btn.active { opacity: 1; pointer-events: auto; }
+        .feedback { text-align: center; padding: 16px; border-radius: 14px; margin-top: 16px; display: none; }
+        .feedback.show { display: block; animation: fadeIn 0.3s; }
+        .feedback.good { background: #e8f5e9; color: #2e7d32; }
+        .feedback.bad { background: #fff3e0; color: #e65100; }
+        .feedback .emoji { font-size: 48px; margin-bottom: 8px; }
+        .feedback .message { font-size: 16px; font-weight: bold; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .next-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white; border: none; border-radius: 14px;
+            font-size: 16px; cursor: pointer; margin-top: 12px; display: none;
+        }
+        .next-btn.show { display: block; }
+        .complete-screen { display: none; text-align: center; padding: 40px 20px; }
+        .complete-screen.show { display: block; }
+        .complete-screen .emoji { font-size: 80px; margin-bottom: 20px; }
+        .complete-screen h2 { font-size: 28px; color: #333; margin-bottom: 10px; }
+        .complete-screen p { color: #888; font-size: 16px; margin-bottom: 20px; }
+        .complete-screen .final-score { font-size: 48px; color: #11998e; font-weight: bold; }
+        .restart-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white; border: none; border-radius: 14px;
+            font-size: 16px; cursor: pointer; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">←</button>
+    
+    <div class="header">
+        <h1>📝 词语排列大师</h1>
+        <div class="score-board">
+            <div class="score-item">⭐ <span id="score">0</span></div>
+            <div class="score-item">📊 <span id="current">1</span>/<span id="total">10</span></div>
+        </div>
+    </div>
+    
+    <div class="game-container" id="gameArea">
+        <div class="progress-bar"><div class="fill" id="progress" style="width: 0%"></div></div>
+        
+        <div class="listen-section">
+            <button class="listen-btn" id="listenBtn" onclick="playWord()">🔊</button>
+            <div class="hint-text">点击播放词语</div>
+        </div>
+        
+        <div class="instruction">点击下面的字，组成正确的词语（<span id="charCount">2</span>个字）</div>
+        
+        <div class="word-display" id="wordDisplay"></div>
+        <div class="answer-area" id="answerArea"></div>
+        
+        <button class="check-btn" id="checkBtn" onclick="checkAnswer()">✨ 确认答案</button>
+        
+        <div class="feedback" id="feedback">
+            <div class="emoji">🎉</div>
+            <div class="message"></div>
+        </div>
+        
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一题 ➡️</button>
+    </div>
+    
+    <div class="complete-screen" id="completeScreen">
+        <div class="emoji">🏆</div>
+        <h2>恭喜通关！</h2>
+        <p>你完成了词语排列大师！</p>
+        <div class="final-score">⭐ <span id="finalScore">0</span></div>
+        <button class="restart-btn" onclick="goBack()">返回继续 🔄</button>
+    </div>
+
+    <script src="lesson_data_loader.js"></script>
+    <script>
+        const fallbackQuestions = [
+            { word: "天气", chars: ["天", "气"], audio: "天气" },
+            { word: "白云", chars: ["白", "云"], audio: "白云" },
+            { word: "大山", chars: ["大", "山"], audio: "大山" },
+            { word: "河水", chars: ["河", "水"], audio: "河水" },
+            { word: "日出", chars: ["日", "出"], audio: "日出" },
+            { word: "月落", chars: ["月", "落"], audio: "月落" },
+            { word: "大火", chars: ["大", "火"], audio: "大火" },
+            { word: "小鸟", chars: ["小", "鸟"], audio: "小鸟" },
+            { word: "人口", chars: ["人", "口"], audio: "人口" },
+            { word: "田里", chars: ["田", "里"], audio: "田里" },
+            { word: "天上的", chars: ["天", "上", "的"], audio: "天上的" },
+            { word: "好孩子", chars: ["好", "孩", "子"], audio: "好孩子" },
+            { word: "小学生", chars: ["小", "学", "生"], audio: "小学生" },
+            { word: "红太阳", chars: ["红", "太", "阳"], audio: "红太阳" },
+            { word: "爱学习", chars: ["爱", "学", "习"], audio: "爱学习" },
+            { word: "好朋友", chars: ["好", "朋", "友"], audio: "好朋友" },
+            { word: "大自然", chars: ["大", "自", "然"], audio: "大自然" },
+        ];
+
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+
+        function loadGameQuestions() {
+            const lessonData = LessonDataLoader.loadLessonFromSession();
+            if (lessonData && lessonData.chars && lessonData.chars.length > 0) {
+                const gameQuestions = [];
+                lessonData.chars.forEach(char => {
+                    if (char.words && char.words.length > 0) {
+                        char.words.slice(0, 2).forEach(word => {
+                            if (word.length >= 2 && word.length <= 4) {
+                                gameQuestions.push({
+                                    word: word,
+                                    chars: word.split(''),
+                                    audio: word
+                                });
+                            }
+                        });
+                    }
+                });
+                if (gameQuestions.length >= 5) {
+                    return shuffle(gameQuestions).slice(0, 10);
+                }
+            }
+            return fallbackQuestions;
+        }
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function loadQuestion() {
+            if (questions.length === 0) {
+                questions = loadGameQuestions();
+            }
+            const q = questions[currentIndex];
+            
+            document.getElementById("current").textContent = currentIndex + 1;
+            document.getElementById("total").textContent = questions.length;
+            document.getElementById("progress").style.width = `${(currentIndex / questions.length) * 100}%`;
+            document.getElementById("charCount").textContent = q.chars.length;
+            
+            const shuffled = shuffle([...q.chars]);
+            const wordDisplay = document.getElementById("wordDisplay");
+            wordDisplay.innerHTML = "";
+            shuffled.forEach((char, i) => {
+                const div = document.createElement("div");
+                div.className = "word-char";
+                div.textContent = char;
+                div.dataset.char = char;
+                div.dataset.index = i;
+                div.onclick = () => selectChar(div);
+                wordDisplay.appendChild(div);
+            });
+            
+            const answerArea = document.getElementById("answerArea");
+            answerArea.innerHTML = "";
+            q.chars.forEach((_, i) => {
+                const div = document.createElement("div");
+                div.className = "answer-char";
+                div.dataset.position = i;
+                div.onclick = () => removeChar(div);
+                answerArea.appendChild(div);
+            });
+            
+            document.getElementById("feedback").classList.remove("show");
+            document.getElementById("nextBtn").classList.remove("show");
+            document.getElementById("checkBtn").classList.remove("active");
+        }
+
+        function playWord() {
+            const btn = document.getElementById("listenBtn");
+            const q = questions[currentIndex];
+            
+            btn.classList.add("playing");
+            
+            const utterance = new SpeechSynthesisUtterance(q.audio);
+            utterance.lang = "zh-CN";
+            utterance.rate = 0.6;
+            utterance.pitch = 1.2;
+            
+            utterance.onend = () => btn.classList.remove("playing");
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        function selectChar(charEl) {
+            if (charEl.classList.contains("selected")) return;
+            
+            const answerChars = document.querySelectorAll(".answer-char");
+            for (let ans of answerChars) {
+                if (!ans.classList.contains("filled")) {
+                    ans.textContent = charEl.textContent;
+                    ans.dataset.char = charEl.dataset.char;
+                    ans.classList.add("filled");
+                    charEl.classList.add("selected");
+                    break;
+                }
+            }
+            
+            updateCheckButton();
+        }
+
+        function removeChar(ansEl) {
+            if (!ansEl.classList.contains("filled")) return;
+            
+            const char = ansEl.dataset.char;
+            ansEl.textContent = "";
+            ansEl.classList.remove("filled");
+            delete ansEl.dataset.char;
+            
+            const charEl = document.querySelector(`.word-char[data-char="${char}"].selected`);
+            if (charEl) {
+                charEl.classList.remove("selected");
+            }
+            
+            updateCheckButton();
+        }
+
+        function updateCheckButton() {
+            const q = questions[currentIndex];
+            const btn = document.getElementById("checkBtn");
+            const filledCount = document.querySelectorAll(".answer-char.filled").length;
+            btn.classList.toggle("active", filledCount === q.chars.length);
+        }
+
+        function checkAnswer() {
+            const q = questions[currentIndex];
+            const answerChars = document.querySelectorAll(".answer-char");
+            let correct = true;
+            
+            answerChars.forEach((ans, i) => {
+                if (ans.dataset.char === q.chars[i]) {
+                    ans.classList.add("correct");
+                    ans.classList.remove("wrong");
+                } else {
+                    ans.classList.add("wrong");
+                    ans.classList.remove("correct");
+                    correct = false;
+                }
+            });
+            
+            const feedback = document.getElementById("feedback");
+            feedback.classList.add("show");
+            
+            if (correct) {
+                score += 15 + (q.chars.length - 2) * 5;
+                document.getElementById("score").textContent = score;
+                feedback.className = "feedback show good";
+                feedback.querySelector(".emoji").textContent = ["🎉", "🌟", "✨", "💯"][Math.floor(Math.random() * 4)];
+                feedback.querySelector(".message").textContent = `太棒了！${q.word}`;
+            } else {
+                feedback.className = "feedback show bad";
+                feedback.querySelector(".emoji").textContent = "💪";
+                feedback.querySelector(".message").textContent = `正确：${q.word}`;
+                
+                setTimeout(() => {
+                    answerChars.forEach(ans => {
+                        ans.classList.remove("wrong", "correct", "filled");
+                        ans.textContent = "";
+                        delete ans.dataset.char;
+                    });
+                    document.querySelectorAll(".word-char").forEach(c => c.classList.remove("selected"));
+                    updateCheckButton();
+                }, 2000);
+                return;
+            }
+            
+            document.getElementById("nextBtn").classList.add("show");
+            document.getElementById("checkBtn").classList.remove("active");
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex >= questions.length) {
+                showComplete();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showComplete() {
+            document.getElementById("finalScore").textContent = score;
+            document.getElementById("gameArea").style.display = "none";
+            document.getElementById("completeScreen").classList.add("show");
+        }
+
+        function restartGame() {
+            currentIndex = 0;
+            score = 0;
+            document.getElementById("score").textContent = score;
+            document.getElementById("gameArea").style.display = "block";
+            document.getElementById("completeScreen").classList.remove("show");
+            loadQuestion();
+        }
+        
+        function goBack() {
+            const gameResult = {
+                type: 'gameComplete',
+                completed: true,
+                success: true,
+                gameIndex: currentIndex,
+                score: score,
+                timestamp: Date.now()
+            };
+            sessionStorage.setItem('gameResult', JSON.stringify(gameResult));
+            window.location.href = '../student_today_tasks.html';
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

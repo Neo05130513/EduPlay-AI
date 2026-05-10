@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🧩 拼字小能手 - EduPlay AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .score-board {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .score-item {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .hint-box {
+            background: #f0f4ff;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .hint-box .word-to-build {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+        
+        .hint-box .pinyin {
+            color: #667eea;
+            font-size: 24px;
+        }
+        
+        .hint-box .meaning {
+            color: #888;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        
+        .parts-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            min-height: 120px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .part {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: grab;
+            transition: all 0.2s;
+            user-select: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .part:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+        
+        .part.dragging {
+            opacity: 0.5;
+        }
+        
+        .slots-area {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        
+        .slot {
+            width: 70px;
+            height: 70px;
+            border: 3px dashed #ccc;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: #fafafa;
+            transition: all 0.2s;
+        }
+        
+        .slot.filled {
+            border-style: solid;
+            border-color: #667eea;
+            background: #e8f0ff;
+        }
+        
+        .slot.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+            animation: pulse 0.5s;
+        }
+        
+        .slot.wrong {
+            border-color: #f44336;
+            background: #ffebee;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .play-audio-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .play-audio-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .check-btn {
+            width: 100%;
+            padding: 16px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .check-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .check-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .feedback {
+            text-align: center;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .feedback.good {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .feedback.bad {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .feedback .emoji {
+            font-size: 64px;
+            margin-bottom: 10px;
+        }
+        
+        .feedback .message {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .next-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 16px;
+            display: none;
+        }
+        
+        .next-btn.show {
+            display: block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .star {
+            font-size: 32px;
+            opacity: 0.3;
+        }
+        
+        .star.earned {
+            opacity: 1;
+            animation: starPop 0.5s;
+        }
+        
+        @keyframes starPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧩 拼字小能手</h1>
+        <div class="score-board">
+            <div class="score-item">⭐ <span id="score">0</span></div>
+            <div class="score-item">🔥 <span id="streak">0</span>连击</div>
+        </div>
+    </div>
+    
+    <div class="game-container">
+        <div class="progress-bar">
+            <div class="fill" id="progress" style="width: 0%"></div>
+        </div>
+        
+        <div class="hint-box">
+            <div class="pinyin" id="pinyin">tiān</div>
+            <div class="word-to-build" id="char-display">天</div>
+            <div class="meaning" id="meaning">天空，头顶上方</div>
+        </div>
+        
+        <button class="play-audio-btn" id="playBtn" onclick="playAudio()">
+            🔊 点击听发音
+        </button>
+        
+        <div class="parts-area" id="partsArea"></div>
+        
+        <div class="slots-area" id="slotsArea"></div>
+        
+        <button class="check-btn" id="checkBtn" onclick="checkAnswer()">
+            ✨ 确认答案
+        </button>
+        
+        <div class="feedback" id="feedback">
+            <div class="emoji">🎉</div>
+            <div class="message"></div>
+            <div class="stars">
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+            </div>
+        </div>
+        
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            下一题 ➡️
+        </button>
+    </div>
+
+    <script>
+        const questions = [
+            { char: "天", pinyin: "tiān", meaning: "天空，头顶上方", parts: ["大", "一"] },
+            { char: "地", pinyin: "dì", meaning: "大地，脚下踩的", parts: ["土", "也"] },
+            { char: "人", pinyin: "rén", meaning: "人类，你我他", parts: ["人"] },
+            { char: "日", pinyin: "rì", meaning: "太阳，白天", parts: ["日"] },
+            { char: "月", pinyin: "yuè", meaning: "月亮，夜晚", parts: ["月"] },
+            { char: "水", pinyin: "shuǐ", meaning: "流水，饮用水", parts: ["氵", "水"] },
+            { char: "火", pinyin: "huǒ", meaning: "火焰，做饭", parts: ["火"] },
+            { char: "山", pinyin: "shān", meaning: "高山，山峰", parts: ["山"] },
+            { char: "口", pinyin: "kǒu", meaning: "嘴巴，说话", parts: ["口"] },
+            { char: "目", pinyin: "mù", meaning: "眼睛，看", parts: ["目"] },
+        ];
+        
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let filledSlots = [];
+        
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+        
+        function generateDistractors(correctParts, totalSlots) {
+            const allParts = ["氵", "讠", "亻", "女", "子", "小", "大", "一", "二", "十", "土", "石", "木", "草", "日", "月", "水", "火", "山", "口", "目", "耳", "手", "足", "心", "田", "雨", "风", "云", "电", "虫", "鱼", "鸟", "兽"];
+            const correct = new Set(correctParts);
+            const distractors = allParts.filter(p => !correct.has(p));
+            const needed = totalSlots - correctParts.length;
+            return shuffle(distractors.slice(0, needed + 2));
+        }
+        
+        function loadQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById("pinyin").textContent = q.pinyin;
+            document.getElementById("char-display").textContent = "？";
+            document.getElementById("meaning").textContent = q.meaning;
+            document.getElementById("progress").style.width = `${(currentIndex / questions.length) * 100}%`;
+            
+            const totalSlots = q.parts.length;
+            const distractors = generateDistractors(q.parts, totalSlots);
+            const allParts = shuffle([...q.parts, ...distractors]);
+            
+            const partsArea = document.getElementById("partsArea");
+            partsArea.innerHTML = "";
+            allParts.forEach((part, i) => {
+                const div = document.createElement("div");
+                div.className = "part";
+                div.textContent = part;
+                div.dataset.part = part;
+                div.draggable = true;
+                div.addEventListener("dragstart", dragStart);
+                div.addEventListener("touchstart", touchStart, { passive: false });
+                div.addEventListener("touchmove", touchMove, { passive: false });
+                div.addEventListener("touchend", touchEnd);
+                partsArea.appendChild(div);
+            });
+            
+            const slotsArea = document.getElementById("slotsArea");
+            slotsArea.innerHTML = "";
+            filledSlots = [];
+            for (let i = 0; i < totalSlots; i++) {
+                const div = document.createElement("div");
+                div.className = "slot";
+                div.dataset.index = i;
+                div.addEventListener("dragover", dragOver);
+                div.addEventListener("drop", drop);
+                div.addEventListener("click", slotClick);
+                slotsArea.appendChild(div);
+            }
+            
+            document.getElementById("feedback").classList.remove("show");
+            document.getElementById("nextBtn").classList.remove("show");
+            document.getElementById("checkBtn").classList.remove("active");
+        }
+        
+        function playAudio() {
+            const q = questions[currentIndex];
+            const utterance = new SpeechSynthesisUtterance(q.char);
+            utterance.lang = "zh-CN";
+            utterance.rate = 0.7;
+            utterance.pitch = 1.3;
+            speechSynthesis.speak(utterance);
+        }
+        
+        let draggedPart = null;
+        
+        function dragStart(e) {
+            draggedPart = e.target;
+            e.target.classList.add("dragging");
+        }
+        
+        function dragOver(e) {
+            e.preventDefault();
+        }
+        
+        function drop(e) {
+            e.preventDefault();
+            if (draggedPart && e.target.classList.contains("slot") && !e.target.classList.contains("filled")) {
+                placePart(e.target, draggedPart);
+            }
+            draggedPart.classList.remove("dragging");
+            draggedPart = null;
+        }
+        
+        let touchDraggedPart = null;
+        let touchClone = null;
+        
+        function touchStart(e) {
+            e.preventDefault();
+            touchDraggedPart = e.target;
+            touchDraggedPart.classList.add("dragging");
+            
+            touchClone = touchDraggedPart.cloneNode(true);
+            touchClone.style.position = "fixed";
+            touchClone.style.pointerEvents = "none";
+            touchClone.style.zIndex = "1000";
+            touchClone.style.opacity = "0.8";
+            document.body.appendChild(touchClone);
+            updateTouchClonePosition(e.touches[0]);
+        }
+        
+        function touchMove(e) {
+            e.preventDefault();
+            if (touchClone) {
+                updateTouchClonePosition(e.touches[0]);
+            }
+        }
+        
+        function updateTouchClonePosition(touch) {
+            if (touchClone) {
+                touchClone.style.left = (touch.clientX - 35) + "px";
+                touchClone.style.top = (touch.clientY - 35) + "px";
+            }
+        }
+        
+        function touchEnd(e) {
+            if (touchDraggedPart) {
+                const touch = e.changedTouches[0];
+                const slots = document.querySelectorAll(".slot");
+                slots.forEach(slot => {
+                    const rect = slot.getBoundingClientRect();
+                    if (touch.clientX >= rect.left && touch.clientX <= rect.right &&
+                        touch.clientY >= rect.top && touch.clientY <= rect.bottom &&
+                        !slot.classList.contains("filled")) {
+                        placePart(slot, touchDraggedPart);
+                    }
+                });
+                touchDraggedPart.classList.remove("dragging");
+            }
+            if (touchClone) {
+                touchClone.remove();
+                touchClone = null;
+            }
+            touchDraggedPart = null;
+        }
+        
+        function placePart(slot, partElement) {
+            slot.textContent = partElement.dataset.part;
+            slot.classList.add("filled");
+            slot.dataset.part = partElement.dataset.part;
+            partElement.style.visibility = "hidden";
+            filledSlots.push({ slot: slot, part: partElement });
+            updateCheckButton();
+        }
+        
+        function slotClick(e) {
+            const slot = e.target;
+            if (slot.classList.contains("filled")) {
+                const part = slot.dataset.part;
+                slot.textContent = "";
+                slot.classList.remove("filled");
+                delete slot.dataset.part;
+                const found = filledSlots.find(f => f.slot === slot);
+                if (found) {
+                    found.part.style.visibility = "visible";
+                    filledSlots = filledSlots.filter(f => f.slot !== slot);
+                }
+                updateCheckButton();
+            }
+        }
+        
+        function updateCheckButton() {
+            const q = questions[currentIndex];
+            const slots = document.querySelectorAll(".slot");
+            const btn = document.getElementById("checkBtn");
+            if (filledSlots.length === q.parts.length) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        }
+        
+        function checkAnswer() {
+            const q = questions[currentIndex];
+            const slots = document.querySelectorAll(".slot");
+            let correct = true;
+            const userParts = [];
+            slots.forEach(slot => userParts.push(slot.dataset.part));
+            
+            const correctParts = [...q.parts].sort();
+            const userSorted = [...userParts].sort();
+            
+            if (correctParts.length !== userSorted.length) {
+                correct = false;
+            } else {
+                for (let i = 0; i < correctParts.length; i++) {
+                    if (correctParts[i] !== userSorted[i]) {
+                        correct = false;
+                        break;
+                    }
+                }
+            }
+            
+            slots.forEach(slot => {
+                if (correct) {
+                    slot.classList.add("correct");
+                } else {
+                    slot.classList.add("wrong");
+                }
+            });
+            
+            const feedback = document.getElementById("feedback");
+            feedback.classList.add("show");
+            
+            if (correct) {
+                score += 10 + streak * 2;
+                streak++;
+                document.getElementById("score").textContent = score;
+                document.getElementById("streak").textContent = streak;
+                feedback.classList.remove("bad");
+                feedback.classList.add("good");
+                feedback.querySelector(".emoji").textContent = ["🎉", "🌟", "✨", "💯", "🔥"][Math.floor(Math.random() * 5)];
+                feedback.querySelector(".message").textContent = `正确！组成啦：${q.char}`;
+                
+                const stars = feedback.querySelectorAll(".star");
+                stars.forEach((star, i) => {
+                    setTimeout(() => star.classList.add("earned"), i * 200);
+                });
+            } else {
+                streak = 0;
+                document.getElementById("streak").textContent = streak;
+                feedback.classList.remove("good");
+                feedback.classList.add("bad");
+                feedback.querySelector(".emoji").textContent = "💪";
+                feedback.querySelector(".message").textContent = `再试试！提示：${q.parts.join(" + ")} = ${q.char}`;
+                
+                setTimeout(() => {
+                    slots.forEach(slot => {
+                        slot.classList.remove("wrong");
+                        slot.classList.remove("filled");
+                        slot.textContent = "";
+                        delete slot.dataset.part;
+                    });
+                    filledSlots.forEach(f => f.part.style.visibility = "visible");
+                    filledSlots = [];
+                    updateCheckButton();
+                }, 1500);
+                return;
+            }
+            
+            document.getElementById("nextBtn").classList.add("show");
+            document.getElementById("checkBtn").classList.remove("active");
+        }
+        
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex >= questions.length) {
+                currentIndex = 0;
+                score = 0;
+                streak = 0;
+                document.getElementById("score").textContent = score;
+                document.getElementById("streak").textContent = streak;
+            }
+            const stars = document.querySelectorAll(".star");
+            stars.forEach(star => star.classList.remove("earned"));
+            loadQuestion();
+        }
+        
+        loadQuestion();
+    </script>
+</body>
+</html>

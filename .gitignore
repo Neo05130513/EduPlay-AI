@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+dist-*/
+frontend/dist/
+frontend/dist-*/
+
+# TypeScript / tool caches
+*.tsbuildinfo
+.vite/
+.cache/
+.pycache/
+__pycache__/
+
+# Runtime files
+.run/
+.pid
+*.log
+backend/data/
+
+# Generated config artifacts
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# OS / editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Large source PDFs; use Git LFS or external storage if needed
+教材/**/*.pdf

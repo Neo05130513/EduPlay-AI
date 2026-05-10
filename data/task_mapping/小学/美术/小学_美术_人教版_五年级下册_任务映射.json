@@ -1,0 +1,35 @@
+{
+  "stage": "小学",
+  "subject": "美术",
+  "version": "人教版",
+  "grade": "五年级",
+  "term": "下册",
+  "textbook_path": "教材/小学/6.小学美术电子版教材（人教版）/10.小学美术五年级（下）册（人教版）/10.义务教育教科书·美术五年级下册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "观察表达",
+      "造型表现",
+      "创意设计",
+      "作品分享"
+    ],
+    "recommended_mechanics": [
+      "知识沙盒城市",
+      "现实联动任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按课题布置",
+      "按材料布置",
+      "按作品主题布置"
+    ],
+    "parent_actions": [
+      "材料协助",
+      "作品交流",
+      "家庭展示"
+    ],
+    "grade_stage": "upper"
+  },
+  "modules": [],
+  "task_cards": []
+}

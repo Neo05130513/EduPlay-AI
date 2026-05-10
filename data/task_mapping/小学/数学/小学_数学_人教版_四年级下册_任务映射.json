@@ -1,0 +1,476 @@
+{
+  "stage": "小学",
+  "subject": "数学",
+  "version": "人教版",
+  "grade": "四年级",
+  "term": "下册",
+  "textbook_path": "教材/小学/2.小学数学电子版教材（人教版）/8.小学数学四年级（下）册（人教版）/8.义务教育教科书·数学四年级下册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "概念理解",
+      "计算训练",
+      "问题解决",
+      "整理复习"
+    ],
+    "recommended_mechanics": [
+      "技能卡构筑",
+      "双时空任务",
+      "轻量Roguelike任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按知识点布置",
+      "按题型布置",
+      "按分层难度布置"
+    ],
+    "parent_actions": [
+      "口算陪练",
+      "生活应用提问",
+      "错题回顾"
+    ],
+    "grade_stage": "middle"
+  },
+  "modules": [
+    {
+      "index": 1,
+      "title": "第一单元",
+      "lesson_count": 1,
+      "lessons": [
+        "四则运算"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "第二单元",
+      "lesson_count": 1,
+      "lessons": [
+        "观察物体（二）"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "第三单元",
+      "lesson_count": 1,
+      "lessons": [
+        "运算律"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "第四单元",
+      "lesson_count": 2,
+      "lessons": [
+        "小数的意义和性质",
+        "三角形5"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "第六单元",
+      "lesson_count": 1,
+      "lessons": [
+        "小数的加法和减法"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "第八单元",
+      "lesson_count": 2,
+      "lessons": [
+        "平均数与条形统计图",
+        "营养午餐"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "第九单元",
+      "lesson_count": 1,
+      "lessons": [
+        "数学广角—鸡兔同笼"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "第十单元",
+      "lesson_count": 1,
+      "lessons": [
+        "总复习"
+      ]
+    }
+  ],
+  "task_cards": [
+    {
+      "task_id": "数学-四年级-下册-M01-L01",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "四则运算",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“四则运算”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M02-L01",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "观察物体（二）",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“观察物体（二）”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M03-L01",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "运算律",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“运算律”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M04-L01",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "小数的意义和性质",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“小数的意义和性质”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M04-L02",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "三角形5",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "计算连击",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "图形",
+        "测量"
+      ],
+      "completion_signal": "完成“三角形5”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M05-L01",
+      "module_index": 5,
+      "module_title": "第六单元",
+      "lesson_title": "小数的加法和减法",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "计算"
+      ],
+      "completion_signal": "完成“小数的加法和减法”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M06-L01",
+      "module_index": 6,
+      "module_title": "第八单元",
+      "lesson_title": "平均数与条形统计图",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“平均数与条形统计图”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M06-L02",
+      "module_index": 6,
+      "module_title": "第八单元",
+      "lesson_title": "营养午餐",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "计算连击",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“营养午餐”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M07-L01",
+      "module_index": 7,
+      "module_title": "第九单元",
+      "lesson_title": "数学广角—鸡兔同笼",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "实践",
+        "应用"
+      ],
+      "completion_signal": "完成“数学广角—鸡兔同笼”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-四年级-下册-M08-L01",
+      "module_index": 8,
+      "module_title": "第十单元",
+      "lesson_title": "总复习",
+      "subject": "数学",
+      "grade": "四年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "复习"
+      ],
+      "completion_signal": "完成“总复习”对应的核心学习任务并获得即时反馈"
+    }
+  ]
+}

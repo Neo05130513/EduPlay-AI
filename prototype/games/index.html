@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎮 EduPlay AI 游戏中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .lesson-info {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 16px;
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .lesson-info .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .lesson-info .type {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+        
+        .type-selector {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .type-selector h3 {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 12px;
+        }
+        
+        .type-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .type-btn {
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .type-btn.active {
+            background: rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .type-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .game-card:active {
+            transform: scale(0.98);
+        }
+        
+        .game-card .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .game-card .name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .game-card .desc {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .game-card .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+        
+        .tag-recommended {
+            background: #4caf50;
+        }
+        
+        .tag-new {
+            background: #ff9800;
+        }
+        
+        .tag-hot {
+            background: #f44336;
+        }
+        
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-item .icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .content {
+            padding-bottom: 80px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .empty-state .icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎮 游戏中心</h1>
+        <p>选择游戏，开始学习！</p>
+        <div class="lesson-info" id="lessonInfo" onclick="location.href='lesson_selector.html'">
+            <div class="title" id="lessonTitle">选择课文开始学习</div>
+            <span class="type" id="lessonType">🎯 识字课</span>
+            <span class="type" id="lessonCount">📖 点击选择课文</span>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="type-selector">
+            <h3>选择课文类型：</h3>
+            <div class="type-buttons">
+                <button class="type-btn active" data-type="char_learn" onclick="selectType('char_learn')">🎯 识字课</button>
+                <button class="type-btn" data-type="pinyin" onclick="selectType('pinyin')">🔤 拼音课</button>
+                <button class="type-btn" data-type="reading" onclick="selectType('reading')">📖 阅读课</button>
+                <button class="type-btn" data-type="vocabulary" onclick="selectType('vocabulary')">📝 词汇课</button>
+                <button class="type-btn" data-type="review" onclick="selectType('review')">🔄 复习课</button>
+            </div>
+        </div>
+        
+        <div class="game-grid" id="gameGrid"></div>
+        
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="icon">🎮</div>
+            <p>请先从学习页面选择课文</p>
+        </div>
+    </div>
+    
+    <div class="nav-bar">
+        <div class="nav-item active">
+            <div class="icon">🎮</div>
+            <div>游戏</div>
+        </div>
+        <div class="nav-item" onclick="location.href='../student_today_tasks.html'">
+            <div class="icon">📚</div>
+            <div>学习</div>
+        </div>
+        <div class="nav-item">
+            <div class="icon">👤</div>
+            <div>我的</div>
+        </div>
+    </div>
+    
+    <script src="game_engine.js"></script>
+    <script src="lesson_data_loader.js"></script>
+    <script>
+        const gameUrls = {
+            'char_select': 'game_char_select.html',
+            'word_order': 'game_word_order.html',
+            'fruit_catch': 'game_fruit_catch.html',
+            'card_match': 'game_card_match.html',
+            'read_aloud': 'game_read_aloud.html',
+            'warehouse_sort': 'game_warehouse_sort.html',
+            'measure_layout': 'game_measure_layout.html',
+            'campus_guide': 'game_campus_guide.html',
+            'camp_supply': 'game_camp_supply.html'
+        };
+        
+        const typeNames = {
+            'char_learn': '🎯 识字课',
+            'pinyin': '🔤 拼音课',
+            'reading': '📖 阅读课',
+            'vocabulary': '📝 词汇课',
+            'review': '🔄 复习课'
+        };
+        
+        let currentType = 'char_learn';
+        
+        function selectType(type) {
+            currentType = type;
+            
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === type);
+            });
+            
+            document.getElementById('lessonType').textContent = typeNames[type];
+            
+            renderGames(type);
+        }
+        
+        function renderGames(type) {
+            const games = GameEngine.getGamesForLessonType(type);
+            const grid = document.getElementById('gameGrid');
+            
+            let html = '';
+            games.forEach((game, index) => {
+                const tag = index === 0 ? '<span class="tag tag-recommended">推荐</span>' : '';
+                const icon = index === 1 ? '<span class="tag tag-new">新</span>' : (index === 2 ? '<span class="tag tag-hot">热门</span>' : '');
+                html += `
+                    <div class="game-card" onclick="startGame('${game.id}')">
+                        <div class="icon">${game.icon}</div>
+                        <div class="name">${game.name}</div>
+                        <div class="desc">${game.desc}</div>
+                        ${tag || icon}
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+        
+        function startGame(gameType) {
+            if (gameUrls[gameType]) {
+                window.location.href = gameUrls[gameType];
+            }
+        }
+        
+        // 初始化
+        renderGames('char_learn');
+        updateLessonInfo();
+        
+        function updateLessonInfo() {
+            const lessonData = LessonDataLoader.loadLessonFromSession();
+            if (lessonData) {
+                document.getElementById('lessonTitle').textContent = lessonData.title || '已选课文';
+                const charCount = lessonData.chars ? lessonData.chars.length : 0;
+                document.getElementById('lessonCount').textContent = charCount > 0 ? `📖 ${charCount}个字` : '📖 阅读课';
+            }
+        }
+    </script>
+</body>
+</html>

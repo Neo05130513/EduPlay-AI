@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎙️ 跟读小达人 - EduPlay AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 26px;
+        }
+        
+        .score-board {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .score-item {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .sentence-display {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            margin-bottom: 24px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .sentence-text {
+            font-size: 32px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+        
+        .sentence-emoji {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .sentence-meaning {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        
+        .listen-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .listen-btn {
+            flex: 1;
+            padding: 16px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .listen-btn:active {
+            transform: scale(0.98);
+            background: #eee;
+        }
+        
+        .listen-btn.playing {
+            background: #f0f0f0;
+            animation: pulse 0.8s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .record-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            font-size: 36px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(245, 87, 108, 0.4);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .record-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .record-btn.recording {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            animation: recording 1s infinite;
+        }
+        
+        @keyframes recording {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(245, 87, 108, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 32px rgba(245, 87, 108, 0.6); }
+        }
+        
+        .record-section {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .record-hint {
+            color: #888;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+        
+        .wave-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        
+        .wave-bar {
+            width: 6px;
+            height: 20px;
+            background: #ddd;
+            border-radius: 3px;
+            transition: height 0.1s;
+        }
+        
+        .wave-bar.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 40px;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .star {
+            font-size: 48px;
+            opacity: 0.2;
+            transition: all 0.3s;
+        }
+        
+        .star.earned {
+            opacity: 1;
+            animation: starPop 0.5s;
+        }
+        
+        @keyframes starPop {
+            0% { transform: scale(0) rotate(-180deg); }
+            50% { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .feedback {
+            text-align: center;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .feedback.good {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .feedback .emoji {
+            font-size: 64px;
+            margin-bottom: 10px;
+        }
+        
+        .feedback .message {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .next-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 16px;
+            display: none;
+        }
+        
+        .next-btn.show {
+            display: block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎙️ 跟读小达人</h1>
+        <div class="score-board">
+            <div class="score-item">⭐ <span id="score">0</span></div>
+            <div class="score-item">🔢 第 <span id="currentQ">1</span> 题</div>
+        </div>
+    </div>
+    
+    <div class="game-container">
+        <div class="progress-bar">
+            <div class="fill" id="progress" style="width: 0%"></div>
+        </div>
+        
+        <div class="sentence-display">
+            <div class="sentence-emoji" id="sentenceEmoji">🎒</div>
+            <div class="sentence-text" id="sentenceText">我是小学生</div>
+            <div class="sentence-meaning" id="sentenceMeaning">表达自我身份</div>
+        </div>
+        
+        <div class="listen-section">
+            <button class="listen-btn" id="listenBtn" onclick="playSentence()">
+                🔊 听发音
+            </button>
+        </div>
+        
+        <div class="record-section">
+            <div class="wave-container" id="waveContainer">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+            
+            <button class="record-btn" id="recordBtn" onclick="toggleRecord()">
+                🎤
+            </button>
+            
+            <div class="record-hint" id="recordHint">点击录音，跟读句子</div>
+        </div>
+        
+        <div class="stars" id="stars">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+        </div>
+        
+        <div class="feedback" id="feedback">
+            <div class="emoji">🎉</div>
+            <div class="message"></div>
+        </div>
+        
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            下一题 ➡️
+        </button>
+    </div>
+
+    <script>
+        const questions = [
+            { text: "我是小学生", emoji: "🎒", meaning: "表达自我身份" },
+            { text: "你是我的好朋友", emoji: "👫", meaning: "表达友情" },
+            { text: "他是我的同学", emoji: "👨‍🎓", meaning: "介绍他人" },
+            { text: "我爱我的学校", emoji: "🏫", meaning: "表达爱校情感" },
+            { text: "妈妈爱我", emoji: "❤️", meaning: "表达亲情" },
+            { text: "爸爸爱我", emoji: "💪", meaning: "表达亲情" },
+            { text: "我们爱学习", emoji: "📚", meaning: "表达学习态度" },
+            { text: "天空很蓝", emoji: "☁️", meaning: "描述自然景象" },
+            { text: "太阳出来了", emoji: "☀️", meaning: "描述天气变化" },
+            { text: "花儿开了", emoji: "🌸", meaning: "描述植物生长" },
+        ];
+        
+        let currentIndex = 0;
+        let score = 0;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let waveInterval = null;
+        
+        function loadQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById("currentQ").textContent = currentIndex + 1;
+            document.getElementById("progress").style.width = `${(currentIndex / questions.length) * 100}%`;
+            document.getElementById("sentenceText").textContent = q.text;
+            document.getElementById("sentenceEmoji").textContent = q.emoji;
+            document.getElementById("sentenceMeaning").textContent = q.meaning;
+            
+            const stars = document.querySelectorAll(".star");
+            stars.forEach(s => s.classList.remove("earned"));
+            
+            document.getElementById("feedback").classList.remove("show");
+            document.getElementById("nextBtn").classList.remove("show");
+            document.getElementById("recordBtn").classList.remove("recording");
+            document.getElementById("recordHint").textContent = "点击录音，跟读句子";
+        }
+        
+        function playSentence() {
+            const btn = document.getElementById("listenBtn");
+            const q = questions[currentIndex];
+            
+            btn.classList.add("playing");
+            
+            const utterance = new SpeechSynthesisUtterance(q.text);
+            utterance.lang = "zh-CN";
+            utterance.rate = 0.7;
+            utterance.pitch = 1.2;
+            
+            utterance.onend = () => btn.classList.remove("playing");
+            
+            speechSynthesis.speak(utterance);
+        }
+        
+        async function toggleRecord() {
+            const btn = document.getElementById("recordBtn");
+            const hint = document.getElementById("recordHint");
+            
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    
+                    mediaRecorder.ondataavailable = (e) => {
+                        audioChunks.push(e.data);
+                    };
+                    
+                    mediaRecorder.onstop = () => {
+                        stream.getTracks().forEach(track => track.stop());
+                        giveReward();
+                    };
+                    
+                    mediaRecorder.start();
+                    isRecording = true;
+                    btn.classList.add("recording");
+                    hint.textContent = "正在录音... 再次点击停止";
+                    
+                    startWaveAnimation();
+                } catch (err) {
+                    hint.textContent = "请允许麦克风权限";
+                    setTimeout(() => hint.textContent = "点击录音，跟读句子", 2000);
+                }
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                btn.classList.remove("recording");
+                stopWaveAnimation();
+            }
+        }
+        
+        function startWaveAnimation() {
+            const bars = document.querySelectorAll(".wave-bar");
+            waveInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    bar.classList.toggle("active");
+                    if (bar.classList.contains("active")) {
+                        bar.style.height = (20 + Math.random() * 30) + "px";
+                    } else {
+                        bar.style.height = "20px";
+                    }
+                });
+            }, 150);
+        }
+        
+        function stopWaveAnimation() {
+            clearInterval(waveInterval);
+            document.querySelectorAll(".wave-bar").forEach(bar => {
+                bar.classList.remove("active");
+                bar.style.height = "20px";
+            });
+        }
+        
+        function giveReward() {
+            const stars = document.querySelectorAll(".star");
+            const earnedCount = 1 + Math.floor(Math.random() * 3);
+            
+            score += earnedCount * 10;
+            document.getElementById("score").textContent = score;
+            
+            const feedback = document.getElementById("feedback");
+            feedback.classList.add("show", "good");
+            feedback.querySelector(".emoji").textContent = ["🎉", "🌟", "👏", "💖"][Math.floor(Math.random() * 4)];
+            feedback.querySelector(".message").textContent = "太棒了！跟读成功！";
+            
+            stars.forEach((star, i) => {
+                if (i < earnedCount) {
+                    setTimeout(() => star.classList.add("earned"), i * 300);
+                }
+            });
+            
+            document.getElementById("nextBtn").classList.add("show");
+        }
+        
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex >= questions.length) {
+                currentIndex = 0;
+                score = 0;
+                document.getElementById("score").textContent = score;
+            }
+            loadQuestion();
+        }
+        
+        loadQuestion();
+    </script>
+</body>
+</html>

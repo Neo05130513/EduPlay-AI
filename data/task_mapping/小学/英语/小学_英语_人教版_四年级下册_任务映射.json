@@ -1,0 +1,36 @@
+{
+  "stage": "小学",
+  "subject": "英语",
+  "version": "人教版",
+  "grade": "四年级",
+  "term": "下册",
+  "textbook_path": "教材/小学/3.小学英语电子版教材（人教版）/4.小学英语四年级（下）册（人教版）/4.（根据2022年版课程标准修订）义务教育教科书·英语 四年级下册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "词汇识记",
+      "句型表达",
+      "听说互动",
+      "情境应用"
+    ],
+    "recommended_mechanics": [
+      "AI学习分身",
+      "双时空任务",
+      "轻量Roguelike任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按单元布置",
+      "按Part布置",
+      "按口语/词汇目标布置"
+    ],
+    "parent_actions": [
+      "跟读陪练",
+      "词卡抽查",
+      "场景口语互动"
+    ],
+    "grade_stage": "middle"
+  },
+  "modules": [],
+  "task_cards": []
+}

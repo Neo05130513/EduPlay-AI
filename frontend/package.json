@@ -1,0 +1,32 @@
+{
+  "name": "eduplay-ai-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:student": "vite --open /student.html",
+    "dev:teacher": "vite --open /teacher.html",
+    "dev:parent": "vite --open /parent.html",
+    "dev:admin": "vite --open /admin.html",
+    "dev:test": "vite --open /test.html",
+    "build": "tsc -b && vite build",
+    "build:student": "tsc -b && APP_HTML=student.html vite build --outDir dist-student",
+    "build:teacher": "tsc -b && APP_HTML=teacher.html vite build --outDir dist-teacher",
+    "build:parent": "tsc -b && APP_HTML=parent.html vite build --outDir dist-parent",
+    "build:admin": "tsc -b && APP_HTML=admin.html vite build --outDir dist-admin",
+    "build:test": "tsc -b && APP_HTML=test.html vite build --outDir dist-test",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "小学",
+  "subject": "道德与法治",
+  "version": "统编版",
+  "grade": "二年级",
+  "term": "上册",
+  "textbook_path": "教材/小学/4.小学道德与法治电子版教材（统编版）/3.小学道德与法治二年级（上）册（统编版）/3.（根据2022年版课程标准修订）义务教育教科书·道德与法治二年级上册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "规则意识",
+      "自我认知",
+      "社会参与",
+      "价值判断"
+    ],
+    "recommended_mechanics": [
+      "双时空任务",
+      "班级共建知识地图",
+      "现实联动任务"
+    ],
+    "teacher_actions": [
+      "按主题布置",
+      "按情境案例布置",
+      "按班级活动布置"
+    ],
+    "parent_actions": [
+      "生活话题讨论",
+      "行为记录",
+      "亲子共议"
+    ],
+    "grade_stage": "lower"
+  },
+  "modules": [],
+  "task_cards": []
+}

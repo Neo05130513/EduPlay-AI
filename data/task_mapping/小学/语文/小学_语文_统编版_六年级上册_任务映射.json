@@ -1,0 +1,2319 @@
+{
+  "stage": "小学",
+  "subject": "语文",
+  "version": "统编版",
+  "grade": "六年级",
+  "term": "上册",
+  "textbook_path": "教材/小学/1.小学语文电子版教材（统编版）/11.小学语文六年级（上）册（统编版）/11.义务教育教科书·语文六年级上册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "识字写字",
+      "朗读积累",
+      "阅读理解",
+      "表达迁移"
+    ],
+    "recommended_mechanics": [
+      "知识沙盒城市",
+      "AI学习分身",
+      "双时空任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按单课布置",
+      "按单元布置",
+      "按课型筛选布置"
+    ],
+    "parent_actions": [
+      "亲子共读",
+      "朗读打卡",
+      "复述陪练"
+    ],
+    "grade_stage": "upper"
+  },
+  "modules": [
+    {
+      "index": 1,
+      "title": "第一单元",
+      "lesson_count": 9,
+      "lessons": [
+        "1 草原",
+        "2 丁香结",
+        "3 古诗词三首",
+        "六月二十七日望湖楼醉书",
+        "宿建德江",
+        "西江月·夜行黄沙道中",
+        "4* 花之歌",
+        "习作：变形记",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "第二单元",
+      "lesson_count": 8,
+      "lessons": [
+        "5 七律·长征",
+        "6 狼牙山五壮士",
+        "7 开国大典",
+        "8* 灯光",
+        "9* 我的战友邱少云",
+        "口语交际：演讲",
+        "习作：多彩的活动",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "第三单元",
+      "lesson_count": 5,
+      "lessons": [
+        "10 竹节人",
+        "11 宇宙生命之谜",
+        "12* 故宫博物院",
+        "习作：让生活更美好",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "第四单元",
+      "lesson_count": 7,
+      "lessons": [
+        "13 桥",
+        "14 穷人",
+        "15* 金色的鱼钩",
+        "口语交际：请你支持我",
+        "习作：笔尖流出的故事",
+        "语文园地",
+        "快乐读书吧：笑与泪，经历与成长"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "第五单元",
+      "lesson_count": 5,
+      "lessons": [
+        "16 夏天里的成长",
+        "17 盼",
+        "习作例文：爸爸的计划",
+        "小站",
+        "习作：围绕中心意思写"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "第六单元",
+      "lesson_count": 10,
+      "lessons": [
+        "18 古诗三首",
+        "江南春",
+        "浪淘沙（其一）",
+        "书湖阴先生壁",
+        "19 只有一个地球",
+        "20* 青山不老",
+        "21* 三黑和土地",
+        "口语交际：意见不同怎么办",
+        "习作：学写倡议书",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "第七单元",
+      "lesson_count": 8,
+      "lessons": [
+        "22 文言文二则",
+        "伯牙鼓琴",
+        "书戴嵩画牛",
+        "23 月光曲",
+        "24* 京剧趣谈",
+        "口语交际：聊聊书法",
+        "习作：我的拿手好戏",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "第八单元",
+      "lesson_count": 6,
+      "lessons": [
+        "25 少年闰土",
+        "26 好的故事",
+        "27* 我的伯父鲁迅先生",
+        "28* 有的人—纪念鲁迅有感",
+        "习作：有你，真好",
+        "语文园地"
+      ]
+    }
+  ],
+  "task_cards": [
+    {
+      "task_id": "语文-六年级-上册-M01-L01",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "1 草原",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“1 草原”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L02",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "2 丁香结",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“2 丁香结”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L03",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "3 古诗词三首",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“3 古诗词三首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L04",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "六月二十七日望湖楼醉书",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“六月二十七日望湖楼醉书”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L05",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "宿建德江",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“宿建德江”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L06",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "西江月·夜行黄沙道中",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“西江月·夜行黄沙道中”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L07",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "4* 花之歌",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“4* 花之歌”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L08",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "习作：变形记",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：变形记”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M01-L09",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L01",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "5 七律·长征",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“5 七律·长征”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L02",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "6 狼牙山五壮士",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“6 狼牙山五壮士”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L03",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "7 开国大典",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“7 开国大典”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L04",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "8* 灯光",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“8* 灯光”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L05",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "9* 我的战友邱少云",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“9* 我的战友邱少云”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L06",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "口语交际：演讲",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：演讲”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L07",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "习作：多彩的活动",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：多彩的活动”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M02-L08",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M03-L01",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "10 竹节人",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“10 竹节人”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M03-L02",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "11 宇宙生命之谜",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“11 宇宙生命之谜”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M03-L03",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "12* 故宫博物院",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“12* 故宫博物院”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M03-L04",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "习作：让生活更美好",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：让生活更美好”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M03-L05",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L01",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "13 桥",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“13 桥”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L02",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "14 穷人",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“14 穷人”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L03",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "15* 金色的鱼钩",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“15* 金色的鱼钩”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L04",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "口语交际：请你支持我",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：请你支持我”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L05",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "习作：笔尖流出的故事",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：笔尖流出的故事”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L06",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M04-L07",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "快乐读书吧：笑与泪，经历与成长",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读",
+        "拓展"
+      ],
+      "completion_signal": "完成“快乐读书吧：笑与泪，经历与成长”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M05-L01",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "16 夏天里的成长",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“16 夏天里的成长”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M05-L02",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "17 盼",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“17 盼”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M05-L03",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "习作例文：爸爸的计划",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作例文：爸爸的计划”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M05-L04",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "小站",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“小站”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M05-L05",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "习作：围绕中心意思写",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：围绕中心意思写”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L01",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "18 古诗三首",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“18 古诗三首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L02",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "江南春",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“江南春”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L03",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "浪淘沙（其一）",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“浪淘沙（其一）”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L04",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "书湖阴先生壁",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“书湖阴先生壁”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L05",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "19 只有一个地球",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“19 只有一个地球”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L06",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "20* 青山不老",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“20* 青山不老”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L07",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "21* 三黑和土地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“21* 三黑和土地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L08",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "口语交际：意见不同怎么办",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：意见不同怎么办”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L09",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "习作：学写倡议书",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：学写倡议书”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M06-L10",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L01",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "22 文言文二则",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“22 文言文二则”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L02",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "伯牙鼓琴",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“伯牙鼓琴”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L03",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "书戴嵩画牛",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“书戴嵩画牛”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L04",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "23 月光曲",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“23 月光曲”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L05",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "24* 京剧趣谈",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“24* 京剧趣谈”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L06",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "口语交际：聊聊书法",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：聊聊书法”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L07",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "习作：我的拿手好戏",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：我的拿手好戏”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M07-L08",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M08-L01",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "25 少年闰土",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“25 少年闰土”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M08-L02",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "26 好的故事",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“26 好的故事”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M08-L03",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "27* 我的伯父鲁迅先生",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“27* 我的伯父鲁迅先生”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M08-L04",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "28* 有的人—纪念鲁迅有感",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“28* 有的人—纪念鲁迅有感”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M08-L05",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "习作：有你，真好",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：有你，真好”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-六年级-上册-M08-L06",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "六年级",
+      "term": "上册",
+      "difficulty": "L3",
+      "session_minutes": 18,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "策略目标可视化",
+        "多步骤任务",
+        "挑战关卡复盘"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    }
+  ]
+}

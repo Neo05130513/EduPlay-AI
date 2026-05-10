@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>📚 选择课文 - EduPlay AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .grade-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .grade-tab {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            color: white;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .grade-tab.active {
+            background: rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .content {
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+        
+        .unit-section {
+            margin-bottom: 24px;
+        }
+        
+        .unit-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+        }
+        
+        .unit-icon {
+            font-size: 28px;
+        }
+        
+        .unit-info {
+            flex: 1;
+        }
+        
+        .unit-name {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .unit-desc {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+        
+        .unit-progress {
+            font-size: 12px;
+            color: #38ef7d;
+        }
+        
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .lesson-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 16px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .lesson-card:active {
+            transform: scale(0.98);
+        }
+        
+        .lesson-card:hover {
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .lesson-card.locked {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .lesson-card.completed {
+            border-color: #38ef7d;
+        }
+        
+        .lesson-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .lesson-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .lesson-info {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-top: 6px;
+        }
+        
+        .badge-new {
+            background: #ff9800;
+        }
+        
+        .badge-completed {
+            background: #4caf50;
+        }
+        
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-item .icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .loading .spinner {
+            font-size: 48px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 选择课文</h1>
+        <p>选择要学习的课文，开始玩游戏！</p>
+    </div>
+    
+    <div class="grade-tabs" id="gradeTabs"></div>
+    
+    <div class="content" id="content">
+        <div class="loading">
+            <div class="spinner">⏳</div>
+            <p>加载中...</p>
+        </div>
+    </div>
+    
+    <div class="nav-bar">
+        <div class="nav-item" onclick="location.href='index.html'">
+            <div class="icon">🎮</div>
+            <div>游戏</div>
+        </div>
+        <div class="nav-item active">
+            <div class="icon">📚</div>
+            <div>学习</div>
+        </div>
+        <div class="nav-item">
+            <div class="icon">👤</div>
+            <div>我的</div>
+        </div>
+    </div>
+
+    <script src="lesson_data_loader.js"></script>
+    <script>
+        const grade1Data = {
+            grade: "一年级上册",
+            units: [
+                {
+                    unit: 1,
+                    name: "第一单元·识字",
+                    theme: "🌳 森林探险队",
+                    theme_desc: "小兔子带领大家一起探索森林，认识新朋友！",
+                    lessons: [
+                        {
+                            id: "g1_u1_l1",
+                            title: "1 天地人",
+                            theme: "🌳 森林探险 - 第一站",
+                            chars: [
+                                { char: "天", pinyin: "tiān", emoji: "☁️", meaning: "天空" },
+                                { char: "地", pinyin: "dì", emoji: "🌍", meaning: "大地" },
+                                { char: "人", pinyin: "rén", emoji: "👤", meaning: "人类" },
+                                { char: "你", pinyin: "nǐ", emoji: "👉", meaning: "称呼对方" },
+                                { char: "我", pinyin: "wǒ", emoji: "👈", meaning: "称呼自己" },
+                                { char: "他", pinyin: "tā", emoji: "👉", meaning: "称呼第三方" }
+                            ],
+                            sentences: [
+                                { text: "我是小学生", emoji: "🎒" },
+                                { text: "你是我的好朋友", emoji: "👫" },
+                                { text: "他是我的同学", emoji: "👨‍🎓" }
+                            ]
+                        },
+                        {
+                            id: "g1_u1_l2",
+                            title: "2 金木水火土",
+                            theme: "🔥 五行探险",
+                            chars: [
+                                { char: "一", pinyin: "yī", emoji: "1️⃣", meaning: "数字1" },
+                                { char: "二", pinyin: "èr", emoji: "2️⃣", meaning: "数字2" },
+                                { char: "三", pinyin: "sān", emoji: "3️⃣", meaning: "数字3" },
+                                { char: "四", pinyin: "sì", emoji: "4️⃣", meaning: "数字4" },
+                                { char: "五", pinyin: "wǔ", emoji: "5️⃣", meaning: "数字5" },
+                                { char: "上", pinyin: "shàng", emoji: "⬆️", meaning: "位置在高处" },
+                                { char: "下", pinyin: "xià", emoji: "⬇️", meaning: "位置在低处" },
+                                { char: "金", pinyin: "jīn", emoji: "🪙", meaning: "金属" },
+                                { char: "木", pinyin: "mù", emoji: "🌳", meaning: "树木" },
+                                { char: "水", pinyin: "shuǐ", emoji: "💧", meaning: "水" },
+                                { char: "火", pinyin: "huǒ", emoji: "🔥", meaning: "火焰" },
+                                { char: "土", pinyin: "tǔ", emoji: "🪨", meaning: "泥土" }
+                            ],
+                            sentences: [
+                                { text: "一二三四五", emoji: "🔢" },
+                                { text: "金木水火土", emoji: "⚡" }
+                            ]
+                        },
+                        {
+                            id: "g1_u1_l3",
+                            title: "3 口耳目手足",
+                            theme: "🦸 超能五小宝",
+                            chars: [
+                                { char: "口", pinyin: "kǒu", emoji: "👄", meaning: "嘴巴" },
+                                { char: "耳", pinyin: "ěr", emoji: "👂", meaning: "耳朵" },
+                                { char: "目", pinyin: "mù", emoji: "👁️", meaning: "眼睛" },
+                                { char: "手", pinyin: "shǒu", emoji: "✋", meaning: "手" },
+                                { char: "足", pinyin: "zú", emoji: "🦶", meaning: "脚" },
+                                { char: "站", pinyin: "zhàn", emoji: "🧍", meaning: "站立" },
+                                { char: "坐", pinyin: "zuò", emoji: "🪑", meaning: "坐下" }
+                            ],
+                            sentences: [
+                                { text: "站如松，坐如钟", emoji: "🧍‍♀️" },
+                                { text: "口能说话，耳能听音", emoji: "👄👂" }
+                            ]
+                        },
+                        {
+                            id: "g1_u1_l4",
+                            title: "4 日月山川",
+                            theme: "🏔️ 自然奇观",
+                            chars: [
+                                { char: "日", pinyin: "rì", emoji: "☀️", meaning: "太阳" },
+                                { char: "月", pinyin: "yuè", emoji: "🌙", meaning: "月亮" },
+                                { char: "水", pinyin: "shuǐ", emoji: "💧", meaning: "流水" },
+                                { char: "火", pinyin: "huǒ", emoji: "🔥", meaning: "火焰" },
+                                { char: "山", pinyin: "shān", emoji: "⛰️", meaning: "高山" },
+                                { char: "川", pinyin: "chuān", emoji: "🏞️", meaning: "河流" },
+                                { char: "田", pinyin: "tián", emoji: "🌾", meaning: "农田" },
+                                { char: "禾", pinyin: "hé", emoji: "🌿", meaning: "禾苗" }
+                            ],
+                            sentences: [
+                                { text: "日月经天，江河行地", emoji: "☀️🌙" },
+                                { text: "山清水秀", emoji: "🏔️💧" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    unit: 2,
+                    name: "第二单元·汉语拼音",
+                    theme: "🎵 拼音魔法屋",
+                    theme_desc: "拼音精灵带着大家一起学习神奇的拼音魔法！",
+                    lessons: [
+                        {
+                            id: "g1_u2_l1",
+                            title: "1 a o e",
+                            theme: "🎵 单韵母三兄弟",
+                            chars: [
+                                { char: "啊", pinyin: "a", emoji: "📣", meaning: "a" },
+                                { char: "哦", pinyin: "o", emoji: "🐔", meaning: "o" },
+                                { char: "鹅", pinyin: "e", emoji: "🦢", meaning: "e" }
+                            ],
+                            sentences: [{ text: "a o e", emoji: "🎵" }]
+                        },
+                        {
+                            id: "g1_u2_l2",
+                            title: "2 i u ü",
+                            theme: "👄 嘴巴变形记",
+                            chars: [
+                                { char: "衣", pinyin: "i", emoji: "📎", meaning: "i" },
+                                { char: "乌", pinyin: "u", emoji: "🔵", meaning: "u" },
+                                { char: "鱼", pinyin: "ü", emoji: "🎱", meaning: "ü" }
+                            ],
+                            sentences: [{ text: "i u ü", emoji: "👄" }]
+                        },
+                        {
+                            id: "g1_u2_l3",
+                            title: "3 b p m f",
+                            theme: "🎱 泡泡球",
+                            chars: [
+                                { char: "波", pinyin: "b", emoji: "🎱", meaning: "b" },
+                                { char: "坡", pinyin: "p", emoji: "🎈", meaning: "p" },
+                                { char: "摸", pinyin: "m", emoji: "🧉", meaning: "m" },
+                                { char: "佛", pinyin: "f", emoji: "🔥", meaning: "f" }
+                            ],
+                            sentences: [{ text: "b p m f", emoji: "🎱" }]
+                        },
+                        {
+                            id: "g1_u2_l4",
+                            title: "4 d t n l",
+                            theme: "🎺 小乐队",
+                            chars: [
+                                { char: "得", pinyin: "d", emoji: "🥁", meaning: "d" },
+                                { char: "特", pinyin: "t", emoji: "🎺", meaning: "t" },
+                                { char: "呢", pinyin: "n", emoji: "📍", meaning: "n" },
+                                { char: "乐", pinyin: "l", emoji: "🎻", meaning: "l" }
+                            ],
+                            sentences: [{ text: "d t n l", emoji: "🎺" }]
+                        }
+                    ]
+                },
+                {
+                    unit: 3,
+                    name: "第三单元·汉语拼音",
+                    theme: "🔤 拼音城堡",
+                    theme_desc: "走进拼音城堡，学习更多拼音小伙伴！",
+                    lessons: [
+                        {
+                            id: "g1_u3_l1",
+                            title: "5 g h",
+                            theme: "🎈 气球飘飘",
+                            chars: [
+                                { char: "哥", pinyin: "g", emoji: "🎈", meaning: "g" },
+                                { char: "喝", pinyin: "h", emoji: "🏆", meaning: "h" }
+                            ],
+                            sentences: [{ text: "g h", emoji: "🎈" }]
+                        },
+                        {
+                            id: "g1_u3_l2",
+                            title: "6 j q x",
+                            theme: "🍭 糖果屋",
+                            chars: [
+                                { char: "鸡", pinyin: "j", emoji: "🐔", meaning: "j" },
+                                { char: "七", pinyin: "q", emoji: "7️⃣", meaning: "q" },
+                                { char: "西", pinyin: "x", emoji: "🍉", meaning: "x" }
+                            ],
+                            sentences: [{ text: "j q x", emoji: "🍭" }]
+                        },
+                        {
+                            id: "g1_u3_l3",
+                            title: "7 z c s",
+                            theme: "🏃 跑步比赛",
+                            chars: [
+                                { char: "字", pinyin: "z", emoji: "🔤", meaning: "z" },
+                                { char: "刺", pinyin: "c", emoji: "🌵", meaning: "c" },
+                                { char: "丝", pinyin: "s", emoji: "🧶", meaning: "s" }
+                            ],
+                            sentences: [{ text: "z c s", emoji: "🏃" }]
+                        },
+                        {
+                            id: "g1_u3_l4",
+                            title: "8 zh ch sh r",
+                            theme: "🎯 射箭高手",
+                            chars: [
+                                { char: "知", pinyin: "zh", emoji: "📚", meaning: "zh" },
+                                { char: "吃", pinyin: "ch", emoji: "🍔", meaning: "ch" },
+                                { char: "师", pinyin: "sh", emoji: "👨‍🏫", meaning: "sh" },
+                                { char: "日", pinyin: "r", emoji: "☀️", meaning: "r" }
+                            ],
+                            sentences: [{ text: "zh ch sh r", emoji: "🎯" }]
+                        }
+                    ]
+                },
+                {
+                    unit: 4,
+                    name: "第四单元·汉语拼音",
+                    theme: "🎤 拼音演唱会",
+                    theme_desc: "拼音精灵们开演唱会啦！",
+                    lessons: [
+                        {
+                            id: "g1_u4_l1",
+                            title: "9 ai ei ui",
+                            theme: "🎤 双韵母兄弟",
+                            chars: [
+                                { char: "爱", pinyin: "ai", emoji: "❤️", meaning: "ai" },
+                                { char: "诶", pinyin: "ei", emoji: "😎", meaning: "ei" },
+                                { char: "喂", pinyin: "ui", emoji: "📞", meaning: "ui" }
+                            ],
+                            sentences: [{ text: "ai ei ui", emoji: "🎤" }]
+                        },
+                        {
+                            id: "g1_u4_l2",
+                            title: "10 ao ou iu",
+                            theme: "🏊 游泳课",
+                            chars: [
+                                { char: "奥", pinyin: "ao", emoji: "🏅", meaning: "ao" },
+                                { char: "欧", pinyin: "ou", emoji: "🥳", meaning: "ou" },
+                                { char: "优", pinyin: "iu", emoji: "🏆", meaning: "iu" }
+                            ],
+                            sentences: [{ text: "ao ou iu", emoji: "🏊" }]
+                        },
+                        {
+                            id: "g1_u4_l3",
+                            title: "11 ie üe er",
+                            theme: "🌙 月夜故事",
+                            chars: [
+                                { char: "椰", pinyin: "ie", emoji: "🥥", meaning: "ie" },
+                                { char: "月", pinyin: "üe", emoji: "🌙", meaning: "üe" },
+                                { char: "耳", pinyin: "er", emoji: "👂", meaning: "er" }
+                            ],
+                            sentences: [{ text: "ie üe er", emoji: "🌙" }]
+                        },
+                        {
+                            id: "g1_u4_l4",
+                            title: "12 an en in un ün",
+                            theme: "🏠 拼音小镇",
+                            chars: [
+                                { char: "安", pinyin: "an", emoji: "🙏", meaning: "an" },
+                                { char: "恩", pinyin: "en", emoji: "💡", meaning: "en" },
+                                { char: "音", pinyin: "in", emoji: "🎵", meaning: "in" },
+                                { char: "温", pinyin: "un", emoji: "🌡️", meaning: "un" },
+                                { char: "云", pinyin: "ün", emoji: "☁️", meaning: "ün" }
+                            ],
+                            sentences: [{ text: "an en in un ün", emoji: "🏠" }]
+                        }
+                    ]
+                },
+                {
+                    unit: 5,
+                    name: "第五单元·课文",
+                    theme: "🌈 彩虹世界",
+                    theme_desc: "一起走进彩虹的奇妙世界！",
+                    lessons: [
+                        {
+                            id: "g1_u5_l1",
+                            title: "1 影子",
+                            theme: "👤 影子游戏",
+                            chars: [
+                                { char: "影", pinyin: "yǐng", emoji: "👤", meaning: "影子" },
+                                { char: "前", pinyin: "qián", emoji: "⬆️", meaning: "前面" },
+                                { char: "后", pinyin: "hòu", emoji: "⬇️", meaning: "后面" },
+                                { char: "左", pinyin: "zuǒ", emoji: "⬅️", meaning: "左边" },
+                                { char: "右", pinyin: "yòu", emoji: "➡️", meaning: "右边" },
+                                { char: "它", pinyin: "tā", emoji: "🔔", meaning: "称呼动物" }
+                            ],
+                            sentences: [
+                                { text: "影子在前", emoji: "👤" },
+                                { text: "影子在后", emoji: "👤" },
+                                { text: "影子是我的好朋友", emoji: "👫" }
+                            ]
+                        },
+                        {
+                            id: "g1_u5_l2",
+                            title: "2 比尾巴",
+                            theme: "🦅 动物比本领",
+                            chars: [
+                                { char: "比", pinyin: "bǐ", emoji: "⚖️", meaning: "比较" },
+                                { char: "尾", pinyin: "wěi", emoji: "🐟", meaning: "尾巴" },
+                                { char: "短", pinyin: "duǎn", emoji: "📏", meaning: "长度小" },
+                                { char: "谁", pinyin: "shuí", emoji: "❓", meaning: "疑问" },
+                                { char: "最", pinyin: "zuì", emoji: "👑", meaning: "第一" },
+                                { char: "长", pinyin: "cháng", emoji: "📏", meaning: "长度大" }
+                            ],
+                            sentences: [
+                                { text: "谁的尾巴长？", emoji: "🦅" },
+                                { text: "谁的尾巴短？", emoji: "🐰" }
+                            ]
+                        },
+                        {
+                            id: "g1_u5_l3",
+                            title: "3 小青蛙",
+                            theme: "🐸 青蛙王子",
+                            chars: [
+                                { char: "青", pinyin: "qīng", emoji: "🐸", meaning: "青色" },
+                                { char: "晴", pinyin: "qíng", emoji: "☀️", meaning: "晴天" },
+                                { char: "情", pinyin: "qíng", emoji: "❤️", meaning: "感情" },
+                                { char: "请", pinyin: "qǐng", emoji: "🤝", meaning: "请求" },
+                                { char: "生", pinyin: "shēng", emoji: "🌱", meaning: "出生" },
+                                { char: "气", pinyin: "qì", emoji: "💨", meaning: "气体" }
+                            ],
+                            sentences: [
+                                { text: "天气真好", emoji: "☀️" },
+                                { text: "小青蛙爱唱歌", emoji: "🐸" }
+                            ]
+                        },
+                        {
+                            id: "g1_u5_l4",
+                            title: "4 雨点儿",
+                            theme: "🌧️ 滴滴答答",
+                            chars: [
+                                { char: "雨", pinyin: "yǔ", emoji: "🌧️", meaning: "雨水" },
+                                { char: "点", pinyin: "diǎn", emoji: "💧", meaning: "水滴" },
+                                { char: "方", pinyin: "fāng", emoji: "🧭", meaning: "方向" },
+                                { char: "出", pinyin: "chū", emoji: "🌅", meaning: "出去" },
+                                { char: "从", pinyin: "cóng", emoji: "➡️", meaning: "从哪来" },
+                                { char: "空", pinyin: "kōng", emoji: "☁️", meaning: "天空" }
+                            ],
+                            sentences: [
+                                { text: "雨点儿沙沙沙", emoji: "🌧️" },
+                                { text: "小花儿张大嘴巴", emoji: "🌸" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    unit: 6,
+                    name: "第六单元·课文",
+                    theme: "🌙 夜晚的星空",
+                    theme_desc: "仰望星空，感受夜晚的宁静与美好！",
+                    lessons: [
+                        {
+                            id: "g1_u6_l1",
+                            title: "5 明天要远足",
+                            theme: "🎒 远足前夜",
+                            chars: [
+                                { char: "睡", pinyin: "shuì", emoji: "😴", meaning: "睡觉" },
+                                { char: "着", pinyin: "zhe", emoji: "👀", meaning: "看着" },
+                                { char: "思", pinyin: "sī", emoji: "💭", meaning: "想" },
+                                { char: "乡", pinyin: "xiāng", emoji: "🏡", meaning: "家乡" },
+                                { char: "那", pinyin: "nà", emoji: "👉", meaning: "那里" },
+                                { char: "真", pinyin: "zhēn", emoji: "✨", meaning: "真的" }
+                            ],
+                            sentences: [
+                                { text: "明天要远足", emoji: "🎒" },
+                                { text: "睡不着，真开心", emoji: "😴" }
+                            ]
+                        },
+                        {
+                            id: "g1_u6_l2",
+                            title: "6 大小多少",
+                            theme: "🔢 数字游戏",
+                            chars: [
+                                { char: "大", pinyin: "dà", emoji: "🙌", meaning: "大小" },
+                                { char: "小", pinyin: "xiǎo", emoji: "🐜", meaning: "微小" },
+                                { char: "多", pinyin: "duō", emoji: "📈", meaning: "数量多" },
+                                { char: "少", pinyin: "shǎo", emoji: "📉", meaning: "数量少" },
+                                { char: "黄", pinyin: "huáng", emoji: "🟡", meaning: "黄色" },
+                                { char: "牛", pinyin: "niú", emoji: "🐮", meaning: "黄牛" }
+                            ],
+                            sentences: [
+                                { text: "一个大，一个小", emoji: "🎈" },
+                                { text: "一边多，一边少", emoji: "🍎" }
+                            ]
+                        },
+                        {
+                            id: "g1_u6_l3",
+                            title: "7 江南",
+                            theme: "🏮 采莲曲",
+                            chars: [
+                                { char: "江", pinyin: "jiāng", emoji: "🏞️", meaning: "江河" },
+                                { char: "南", pinyin: "nán", emoji: "🧭", meaning: "南方" },
+                                { char: "采", pinyin: "cǎi", emoji: "🧺", meaning: "采摘" },
+                                { char: "莲", pinyin: "lián", emoji: "🪷", meaning: "莲花" },
+                                { char: "鱼", pinyin: "yú", emoji: "🐟", meaning: "小鱼" },
+                                { char: "东", pinyin: "dōng", emoji: "➡️", meaning: "东方" }
+                            ],
+                            sentences: [
+                                { text: "江南可采莲", emoji: "🏮" },
+                                { text: "鱼戏莲叶间", emoji: "🐟" }
+                            ]
+                        },
+                        {
+                            id: "g1_u6_l4",
+                            title: "8 雪地里的小画家",
+                            theme: "❄️ 雪地作画",
+                            chars: [
+                                { char: "雪", pinyin: "xuě", emoji: "❄️", meaning: "雪花" },
+                                { char: "地", pinyin: "dì", emoji: "🌍", meaning: "大地" },
+                                { char: "画", pinyin: "huà", emoji: "🎨", meaning: "画画" },
+                                { char: "家", pinyin: "jiā", emoji: "🏠", meaning: "家庭" },
+                                { char: "竹", pinyin: "zhú", emoji: "🎋", meaning: "竹子" },
+                                { char: "马", pinyin: "mǎ", emoji: "🐴", meaning: "马儿" }
+                            ],
+                            sentences: [
+                                { text: "雪地里来了一群小画家", emoji: "❄️" },
+                                { text: "小鸡画竹叶，小狗画梅花", emoji: "🐾" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    unit: 7,
+                    name: "第七单元·课文",
+                    theme: "☀️ 阳光灿烂",
+                    theme_desc: "阳光照耀大地，万物生长！",
+                    lessons: [
+                        {
+                            id: "g1_u7_l1",
+                            title: "9 明天要远足",
+                            theme: "🎒 期待远足",
+                            chars: [
+                                { char: "什", pinyin: "shén", emoji: "❓", meaning: "什么" },
+                                { char: "么", pinyin: "me", emoji: "🔍", meaning: "什么" },
+                                { char: "亮", pinyin: "liàng", emoji: "💡", meaning: "明亮" },
+                                { char: "时", pinyin: "shí", emoji: "⏰", meaning: "时间" },
+                                { char: "候", pinyin: "hou", emoji: "⏰", meaning: "时候" }
+                            ],
+                            sentences: [
+                                { text: "翻过来，翻过去，睡不着", emoji: "😴" },
+                                { text: "那地方的海，比天空还蓝", emoji: "🌊" }
+                            ]
+                        },
+                        {
+                            id: "g1_u7_l2",
+                            title: "10 大小多少",
+                            theme: "🐦 鸟儿歌声",
+                            chars: [
+                                { char: "鸟", pinyin: "niǎo", emoji: "🐦", meaning: "小鸟" },
+                                { char: "下", pinyin: "xià", emoji: "⬇️", meaning: "下面" },
+                                { char: "鸭", pinyin: "yā", emoji: "🦆", meaning: "小鸭" },
+                                { char: "苹", pinyin: "píng", emoji: "🍎", meaning: "苹果" },
+                                { char: "果", pinyin: "guǒ", emoji: "🍎", meaning: "水果" }
+                            ],
+                            sentences: [
+                                { text: "树上有只小鸟", emoji: "🐦" },
+                                { text: "地上有个苹果", emoji: "🍎" }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    unit: 8,
+                    name: "第八单元·课文",
+                    theme: "🎄 新年快乐",
+                    theme_desc: "新年到，真热闹！",
+                    lessons: [
+                        {
+                            id: "g1_u8_l1",
+                            title: "11 新年",
+                            theme: "🎆 新年倒数",
+                            chars: [
+                                { char: "新", pinyin: "xīn", emoji: "🎆", meaning: "新年" },
+                                { char: "年", pinyin: "nián", emoji: "🧧", meaning: "年" },
+                                { char: "春", pinyin: "chūn", emoji: "🌸", meaning: "春天" },
+                                { char: "贴", pinyin: "tiē", emoji: "📝", meaning: "贴上" },
+                                { char: "门", pinyin: "mén", emoji: "🚪", meaning: "大门" }
+                            ],
+                            sentences: [
+                                { text: "新年到，真热闹", emoji: "🎆" },
+                                { text: "贴窗花，放鞭炮", emoji: "🧨" }
+                            ]
+                        },
+                        {
+                            id: "g1_u8_l2",
+                            title: "12 玲玲的画",
+                            theme: "🎨 小画家",
+                            chars: [
+                                { char: "画", pinyin: "huà", emoji: "🎨", meaning: "画画" },
+                                { char: "狗", pinyin: "gǒu", emoji: "🐶", meaning: "小狗" },
+                                { char: "点", pinyin: "diǎn", emoji: "📍", meaning: "一点" },
+                                { char: "脏", pinyin: "zāng", emoji: "😢", meaning: "弄脏" },
+                                { char: "哭", pinyin: "kū", emoji: "😭", meaning: "哭泣" }
+                            ],
+                            sentences: [
+                                { text: "玲玲画了一只小狗", emoji: "🐶" },
+                                { text: "画弄脏了，不要哭", emoji: "🎨" }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let currentGrade = 'grade1';
+
+        function renderGradeTabs() {
+            const tabs = document.getElementById('gradeTabs');
+            tabs.innerHTML = `
+                <div class="grade-tab active" onclick="selectGrade('grade1')">📖 一年级上册</div>
+                <div class="grade-tab" onclick="selectGrade('grade2')">📖 一年级下册</div>
+            `;
+        }
+
+        function selectGrade(grade) {
+            currentGrade = grade;
+            document.querySelectorAll('.grade-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.textContent.includes(grade === 'grade1' ? '上册' : '下册'));
+            });
+            renderContent();
+        }
+
+        function renderContent() {
+            const content = document.getElementById('content');
+            
+            if (currentGrade !== 'grade1') {
+                content.innerHTML = `
+                    <div class="empty-state" style="text-align:center;padding:60px 20px;color:rgba(255,255,255,0.5);">
+                        <div style="font-size:64px;margin-bottom:16px;">🚧</div>
+                        <p>更多年级正在开发中...</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            
+            grade1Data.units.forEach(unit => {
+                html += `
+                    <div class="unit-section">
+                        <div class="unit-header">
+                            <div class="unit-icon">${unit.theme.split(' ')[0]}</div>
+                            <div class="unit-info">
+                                <div class="unit-name">${unit.name}</div>
+                                <div class="unit-desc">${unit.theme_desc}</div>
+                            </div>
+                            <div class="unit-progress">${unit.lessons.length}课</div>
+                        </div>
+                        <div class="lesson-grid">
+                `;
+                
+                unit.lessons.forEach((lesson, index) => {
+                    const charCount = lesson.chars ? lesson.chars.length : 0;
+                    const isNew = index === 0;
+                    const badge = isNew ? '<span class="lesson-badge badge-new">新</span>' : '';
+                    
+                    html += `
+                        <div class="lesson-card" onclick="selectLesson('${lesson.id}')">
+                            <div class="lesson-icon">${lesson.sentences[0]?.emoji || '📖'}</div>
+                            <div class="lesson-title">${lesson.title}</div>
+                            <div class="lesson-info">
+                                ${lesson.theme.split(' ').slice(1).join(' ')}${charCount > 0 ? ` · ${charCount}个字` : ''}
+                            </div>
+                            ${badge}
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            content.innerHTML = html;
+        }
+
+        function selectLesson(lessonId) {
+            let lessonData = null;
+            
+            for (const unit of grade1Data.units) {
+                const lesson = unit.lessons.find(l => l.id === lessonId);
+                if (lesson) {
+                    lessonData = {
+                        ...lesson,
+                        unitName: unit.name,
+                        grade: grade1Data.grade
+                    };
+                    break;
+                }
+            }
+            
+            if (lessonData) {
+                sessionStorage.setItem('currentLesson', JSON.stringify(lessonData));
+                sessionStorage.setItem('lessonId', lessonId);
+                location.href = 'index.html';
+            }
+        }
+
+        function getLessonProgress(lessonId) {
+            const progress = sessionStorage.getItem(`progress_${lessonId}`);
+            return progress ? JSON.parse(progress) : null;
+        }
+
+        renderGradeTabs();
+        renderContent();
+    </script>
+</body>
+</html>

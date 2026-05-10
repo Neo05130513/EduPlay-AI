@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🕹️ 打字射击 - EduPlay AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            color: white;
+            z-index: 10;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+        }
+        
+        .score-board {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .score-item {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .game-area {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            bottom: 120px;
+            overflow: hidden;
+        }
+        
+        .falling-char {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+            transition: top 0.05s linear;
+        }
+        
+        .falling-char .pinyin {
+            position: absolute;
+            top: -20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .falling-char.hit {
+            animation: explode 0.4s forwards;
+        }
+        
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); background: #4caf50; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        .falling-char.miss {
+            animation: miss 0.4s forwards;
+        }
+        
+        @keyframes miss {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); background: #f44336; }
+            100% { transform: scale(0) rotate(45deg); opacity: 0; }
+        }
+        
+        .target-display {
+            position: fixed;
+            bottom: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .target-char {
+            font-size: 48px;
+            color: white;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+        
+        .input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .char-input {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 36px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        .char-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px #667eea, 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        .lives {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .lives .heart {
+            font-size: 20px;
+        }
+        
+        .lives .heart.lost {
+            opacity: 0.3;
+        }
+        
+        .combo {
+            position: fixed;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+        
+        .combo.show {
+            opacity: 1;
+            animation: comboPop 0.5s;
+        }
+        
+        @keyframes comboPop {
+            0% { transform: translateX(-50%) scale(0.5); }
+            50% { transform: translateX(-50%) scale(1.2); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        
+        .overlay.hidden {
+            display: none;
+        }
+        
+        .overlay h2 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .overlay .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .overlay .score {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .overlay button {
+            margin-top: 30px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .score-popup {
+            position: absolute;
+            font-size: 24px;
+            font-weight: bold;
+            color: #4caf50;
+            pointer-events: none;
+            animation: scoreFloat 1s forwards;
+        }
+        
+        @keyframes scoreFloat {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-50px); }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="location.href='index.html'">←</button>
+    
+    <div class="header">
+        <h1>🕹️ 打字射击</h1>
+        <div class="score-board">
+            <div class="score-item">⭐ <span id="score">0</span></div>
+            <div class="score-item">🔥 <span id="comboDisplay">0</span>连</div>
+            <div class="score-item lives" id="lives">
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="combo" id="combo">🔥 连击！</div>
+    
+    <div class="game-area" id="gameArea"></div>
+    
+    <div class="target-display">
+        <div class="target-char" id="targetChar">天</div>
+    </div>
+    
+    <div class="input-area">
+        <input type="text" class="char-input" id="charInput" maxlength="1" autocomplete="off">
+    </div>
+    
+    <div class="overlay" id="startOverlay">
+        <div class="emoji">🕹️</div>
+        <h2>打字射击</h2>
+        <p style="color: rgba(255,255,255,0.8); margin-bottom: 10px;">输入正确的字，消灭它们！</p>
+        <button onclick="startGame()">开始游戏 ▶️</button>
+    </div>
+    
+    <div class="overlay hidden" id="endOverlay">
+        <div class="emoji" id="endEmoji">🎉</div>
+        <h2 id="endTitle">游戏结束</h2>
+        <div class="score">⭐ <span id="finalScore">0</span></div>
+        <button onclick="restartGame()">再玩一次 🔄</button>
+    </div>
+
+    <script>
+        const allChars = [
+            { char: "天", pinyin: "tiān" },
+            { char: "地", pinyin: "dì" },
+            { char: "人", pinyin: "rén" },
+            { char: "日", pinyin: "rì" },
+            { char: "月", pinyin: "yuè" },
+            { char: "水", pinyin: "shuǐ" },
+            { char: "火", pinyin: "huǒ" },
+            { char: "山", pinyin: "shān" },
+            { char: "口", pinyin: "kǒu" },
+            { char: "目", pinyin: "mù" },
+            { char: "耳", pinyin: "ěr" },
+            { char: "手", pinyin: "shǒu" },
+            { char: "大", pinyin: "dà" },
+            { char: "小", pinyin: "xiǎo" },
+            { char: "上", pinyin: "shàng" },
+            { char: "下", pinyin: "xià" },
+            { char: "左", pinyin: "zuǒ" },
+            { char: "右", pinyin: "yòu" },
+            { char: "白", pinyin: "bái" },
+            { char: "云", pinyin: "yún" },
+        ];
+        
+        let gameArea, charInput, targetChar;
+        let score = 0;
+        let combo = 0;
+        let lives = 3;
+        let fallingChars = [];
+        let gameRunning = false;
+        let spawnInterval, fallInterval;
+        let currentTarget = null;
+        
+        function init() {
+            gameArea = document.getElementById("gameArea");
+            charInput = document.getElementById("charInput");
+            targetChar = document.getElementById("targetChar");
+            
+            charInput.addEventListener("input", handleInput);
+            charInput.addEventListener("keydown", handleKeyDown);
+            
+            charInput.addEventListener("blur", () => {
+                if (gameRunning) setTimeout(() => charInput.focus(), 10);
+            });
+        }
+        
+        function handleInput(e) {
+            const value = e.target.value.toLowerCase();
+            e.target.value = "";
+            
+            if (!value || !gameRunning) return;
+            
+            const target = currentTarget ? currentTarget.char : null;
+            
+            let hit = false;
+            for (let i = fallingChars.length - 1; i >= 0; i--) {
+                const item = fallingChars[i];
+                if (item.char === value || item.char === target) {
+                    item.el.classList.add("hit");
+                    showScorePopup(item.el, 10 + combo * 2);
+                    
+                    score += 10 + combo * 2;
+                    combo++;
+                    document.getElementById("score").textContent = score;
+                    document.getElementById("comboDisplay").textContent = combo;
+                    
+                    if (combo >= 3) {
+                        showCombo();
+                    }
+                    
+                    setTimeout(() => {
+                        item.el.remove();
+                    }, 400);
+                    fallingChars.splice(i, 1);
+                    hit = true;
+                    break;
+                }
+            }
+            
+            if (!hit) {
+                combo = 0;
+                document.getElementById("comboDisplay").textContent = combo;
+            }
+            
+            nextTarget();
+        }
+        
+        function handleKeyDown(e) {
+            if (e.key === "Enter") {
+                handleInput({ target: charInput, target.value: charInput.value });
+            }
+        }
+        
+        function showScorePopup(el, points) {
+            const popup = document.createElement("div");
+            popup.className = "score-popup";
+            popup.textContent = "+" + points;
+            popup.style.left = el.style.left;
+            popup.style.top = el.style.top;
+            gameArea.appendChild(popup);
+            setTimeout(() => popup.remove(), 1000);
+        }
+        
+        function showCombo() {
+            const comboEl = document.getElementById("combo");
+            comboEl.classList.remove("show");
+            void comboEl.offsetWidth;
+            comboEl.classList.add("show");
+            setTimeout(() => comboEl.classList.remove("show"), 1000);
+        }
+        
+        function startGame() {
+            document.getElementById("startOverlay").classList.add("hidden");
+            score = 0;
+            combo = 0;
+            lives = 3;
+            fallingChars = [];
+            gameArea.innerHTML = "";
+            
+            document.getElementById("score").textContent = score;
+            document.getElementById("comboDisplay").textContent = combo;
+            updateLives();
+            
+            gameRunning = true;
+            charInput.focus();
+            nextTarget();
+            startSpawning();
+            gameLoop();
+        }
+        
+        function gameLoop() {
+            if (!gameRunning) return;
+            requestAnimationFrame(gameLoop);
+        }
+        
+        function startSpawning() {
+            spawnInterval = setInterval(spawnChar, 1500);
+            fallInterval = setInterval(updateFallingChars, 16);
+        }
+        
+        function stopSpawning() {
+            clearInterval(spawnInterval);
+            clearInterval(fallInterval);
+        }
+        
+        function nextTarget() {
+            currentTarget = allChars[Math.floor(Math.random() * allChars.length)];
+            targetChar.textContent = currentTarget.char;
+        }
+        
+        function spawnChar() {
+            if (!gameRunning) return;
+            if (fallingChars.length >= 5) return;
+            
+            const charData = allChars[Math.floor(Math.random() * allChars.length)];
+            
+            const el = document.createElement("div");
+            el.className = "falling-char";
+            el.innerHTML = `${charData.char}<div class="pinyin">${charData.pinyin}</div>`;
+            
+            const areaWidth = gameArea.offsetWidth;
+            el.style.left = (Math.random() * (areaWidth - 60)) + "px";
+            el.style.top = "-60px";
+            
+            gameArea.appendChild(el);
+            fallingChars.push({
+                el,
+                char: charData.char,
+                y: -60,
+                speed: 1.5 + Math.random() * 1
+            });
+        }
+        
+        function updateFallingChars() {
+            if (!gameRunning) return;
+            
+            const bottomLimit = gameArea.offsetHeight;
+            
+            fallingChars = fallingChars.filter(item => {
+                item.y += item.speed;
+                item.el.style.top = item.y + "px";
+                
+                if (item.y > bottomLimit) {
+                    item.el.classList.add("miss");
+                    lives--;
+                    updateLives();
+                    combo = 0;
+                    document.getElementById("comboDisplay").textContent = combo;
+                    
+                    setTimeout(() => item.el.remove(), 400);
+                    
+                    if (lives <= 0) {
+                        endGame(false);
+                    }
+                    return false;
+                }
+                return true;
+            });
+        }
+        
+        function updateLives() {
+            const hearts = document.querySelectorAll(".heart");
+            hearts.forEach((h, i) => {
+                h.classList.toggle("lost", i >= lives);
+            });
+        }
+        
+        function endGame(won) {
+            gameRunning = false;
+            stopSpawning();
+            
+            const overlay = document.getElementById("endOverlay");
+            document.getElementById("endEmoji").textContent = won ? "🏆" : "😢";
+            document.getElementById("endTitle").textContent = won ? "恭喜通关！" : "游戏结束";
+            document.getElementById("finalScore").textContent = score;
+            overlay.classList.remove("hidden");
+        }
+        
+        function restartGame() {
+            document.getElementById("endOverlay").classList.add("hidden");
+            gameArea.innerHTML = "";
+            fallingChars = [];
+            startGame();
+        }
+        
+        init();
+    </script>
+</body>
+</html>

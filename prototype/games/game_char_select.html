@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>👀 看图认字 - EduPlay AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px; padding-bottom: 100px;
+        }
+        .back-btn {
+            position: fixed; top: 20px; left: 20px;
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.2);
+            border: none; border-radius: 50%;
+            color: white; font-size: 20px; cursor: pointer; z-index: 100;
+        }
+        .header {
+            text-align: center; color: white; margin-bottom: 20px; width: 100%; max-width: 400px;
+        }
+        .header h1 { font-size: 24px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .score-board { display: flex; gap: 16px; justify-content: center; margin-top: 10px; }
+        .score-item { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 14px; }
+        .game-container {
+            background: white; border-radius: 24px; padding: 24px;
+            width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .progress-bar { width: 100%; height: 6px; background: #e0e0e0; border-radius: 3px; margin-bottom: 20px; overflow: hidden; }
+        .progress-bar .fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); transition: width 0.3s; }
+        
+        .question-area {
+            text-align: center; margin-bottom: 24px;
+        }
+        .emoji-display {
+            font-size: 100px; margin-bottom: 16px;
+            animation: bounceIn 0.5s;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .hint-text {
+            background: #f0f4ff; padding: 12px 24px;
+            border-radius: 12px; display: inline-block;
+            color: #667eea; font-size: 18px; margin-bottom: 8px;
+        }
+        .play-btn {
+            background: #667eea; color: white;
+            border: none; padding: 10px 20px;
+            border-radius: 20px; font-size: 16px;
+            cursor: pointer; margin-top: 8px;
+        }
+        .play-btn:active { transform: scale(0.95); }
+        
+        .options-area {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+        }
+        .option-btn {
+            padding: 20px; background: white;
+            border: 3px solid #e0e0e0; border-radius: 16px;
+            font-size: 32px; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-btn:active { transform: scale(0.95); }
+        .option-btn:hover { border-color: #667eea; }
+        .option-btn.correct {
+            border-color: #4caf50; background: #e8f5e9;
+            animation: correctPop 0.5s;
+        }
+        .option-btn.wrong {
+            border-color: #f44336; background: #ffebee;
+            animation: shake 0.5s;
+        }
+        @keyframes correctPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-10px); } }
+        
+        .feedback { text-align: center; padding: 20px; border-radius: 16px; margin-top: 16px; display: none; }
+        .feedback.show { display: block; animation: fadeIn 0.3s; }
+        .feedback.good { background: #e8f5e9; color: #2e7d32; }
+        .feedback.bad { background: #fff3e0; color: #e65100; }
+        .feedback .emoji { font-size: 56px; margin-bottom: 8px; }
+        .feedback .message { font-size: 18px; font-weight: bold; }
+        .stars { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+        .star { font-size: 28px; opacity: 0.3; transition: all 0.3s; }
+        .star.earned { opacity: 1; animation: starPop 0.5s; }
+        @keyframes starPop { 0% { transform: scale(0); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .next-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white; border: none; border-radius: 14px;
+            font-size: 16px; cursor: pointer; margin-top: 16px; display: none;
+        }
+        .next-btn.show { display: block; }
+        
+        .complete-screen { display: none; text-align: center; padding: 40px 20px; }
+        .complete-screen.show { display: block; }
+        .complete-screen .trophy { font-size: 80px; margin-bottom: 20px; }
+        .complete-screen h2 { font-size: 28px; color: #333; margin-bottom: 10px; }
+        .complete-screen p { color: #888; font-size: 16px; margin-bottom: 20px; }
+        .complete-screen .final-score { font-size: 48px; color: #667eea; font-weight: bold; }
+        .restart-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; border-radius: 14px;
+            font-size: 16px; cursor: pointer; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="goBack()">←</button>
+    <div class="header">
+        <h1>👀 看图认字</h1>
+        <div class="score-board">
+            <div class="score-item">⭐ <span id="score">0</span></div>
+            <div class="score-item">🔥 <span id="streak">0</span>连击</div>
+            <div class="score-item">📊 <span id="current">1</span>/<span id="total">10</span></div>
+        </div>
+    </div>
+    <div class="game-container" id="gameArea">
+        <div class="progress-bar"><div class="fill" id="progress" style="width: 0%"></div></div>
+        
+        <div class="question-area">
+            <div class="emoji-display" id="emojiDisplay">☁️</div>
+            <div class="hint-text">这是什么字？</div>
+            <br>
+            <button class="play-btn" onclick="playAudio()">🔊 听发音</button>
+        </div>
+        
+        <div class="options-area" id="optionsArea"></div>
+        
+        <div class="feedback" id="feedback">
+            <div class="emoji">🎉</div>
+            <div class="message"></div>
+            <div class="stars"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+        </div>
+        
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一题 ➡️</button>
+    </div>
+    <div class="complete-screen" id="completeScreen">
+        <div class="trophy">🏆</div>
+        <h2>恭喜通关！</h2>
+        <p>你认识了<span id="learnedCount">10</span>个汉字！</p>
+        <div class="final-score">⭐ <span id="finalScore">0</span></div>
+        <button class="restart-btn" onclick="goBack()">返回继续 🔄</button>
+    </div>
+
+    <script src="lesson_data_loader.js"></script>
+    <script>
+        const fallbackQuestions = [
+            { char: "天", emoji: "☁️", pinyin: "tiān", meaning: "天空", options: ["天", "地", "人", "日"] },
+            { char: "地", emoji: "🌍", pinyin: "dì", meaning: "大地", options: ["上", "下", "地", "左"] },
+            { char: "人", emoji: "👤", pinyin: "rén", meaning: "人", options: ["人", "大", "小", "天"] },
+            { char: "日", emoji: "☀️", pinyin: "rì", meaning: "太阳", options: ["月", "日", "星", "云"] },
+            { char: "月", emoji: "🌙", pinyin: "yuè", meaning: "月亮", options: ["日", "月", "星", "风"] },
+            { char: "水", emoji: "💧", pinyin: "shuǐ", meaning: "水", options: ["水", "火", "山", "石"] },
+            { char: "火", emoji: "🔥", pinyin: "huǒ", meaning: "火", options: ["水", "火", "风", "雨"] },
+            { char: "山", emoji: "⛰️", pinyin: "shān", meaning: "山", options: ["山", "石", "土", "田"] },
+            { char: "口", emoji: "👄", pinyin: "kǒu", meaning: "嘴巴", options: ["口", "目", "耳", "手"] },
+            { char: "目", emoji: "👁️", pinyin: "mù", meaning: "眼睛", options: ["耳", "目", "口", "手"] },
+            { char: "耳", emoji: "👂", pinyin: "ěr", meaning: "耳朵", options: ["目", "耳", "口", "心"] },
+            { char: "手", emoji: "✋", pinyin: "shǒu", meaning: "手", options: ["足", "手", "心", "目"] },
+            { char: "大", emoji: "🙌", pinyin: "dà", meaning: "大小", options: ["大", "小", "中", "人"] },
+            { char: "小", emoji: "🐜", pinyin: "xiǎo", meaning: "微小", options: ["大", "小", "多", "少"] },
+            { char: "上", emoji: "⬆️", pinyin: "shàng", meaning: "上面", options: ["上", "下", "左", "右"] },
+            { char: "下", emoji: "⬇️", pinyin: "xià", meaning: "下面", options: ["上", "下", "前", "后"] },
+            { char: "白", emoji: "⚪", pinyin: "bái", meaning: "白色", options: ["白", "黑", "红", "蓝"] },
+            { char: "云", emoji: "☁️", pinyin: "yún", meaning: "云朵", options: ["雨", "风", "云", "雷"] },
+            { char: "雨", emoji: "🌧️", pinyin: "yǔ", meaning: "雨水", options: ["雨", "雪", "云", "风"] },
+            { char: "风", emoji: "💨", pinyin: "fēng", meaning: "大风", options: ["风", "雨", "云", "雷"] },
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let canClick = true;
+
+        function loadGameData() {
+            const lessonData = LessonDataLoader.loadLessonFromSession();
+            if (lessonData && lessonData.chars) {
+                const charData = LessonDataLoader.getCharLearnData(lessonData);
+                if (charData.length > 0) {
+                    return charData.map(item => {
+                        const wrongOptions = fallbackQuestions
+                            .filter(f => f.char !== item.char)
+                            .map(f => f.char);
+                        const shuffledWrong = shuffle(wrongOptions).slice(0, 3);
+                        return {
+                            char: item.char,
+                            emoji: item.emoji || LessonDataLoader.getEmojiForChar(item.char),
+                            pinyin: item.pinyin,
+                            meaning: item.meaning,
+                            options: shuffle([item.char, ...shuffledWrong.slice(0, 3)])
+                        };
+                    });
+                }
+            }
+            return fallbackQuestions.map(item => ({
+                ...item,
+                options: shuffle([...item.options])
+            }));
+        }
+
+        function initGame() {
+            const gameData = loadGameData();
+            currentQuestions = shuffle(gameData).slice(0, Math.min(10, gameData.length));
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            canClick = true;
+            document.getElementById("score").textContent = score;
+            document.getElementById("streak").textContent = streak;
+            document.getElementById("total").textContent = currentQuestions.length;
+            document.getElementById("gameArea").style.display = "block";
+            document.getElementById("completeScreen").classList.remove("show");
+            loadQuestion();
+        }
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function loadQuestion() {
+            const q = currentQuestions[currentIndex];
+            document.getElementById("current").textContent = currentIndex + 1;
+            document.getElementById("progress").style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
+            
+            document.getElementById("emojiDisplay").textContent = q.emoji;
+            document.getElementById("emojiDisplay").style.animation = 'none';
+            void document.getElementById("emojiDisplay").offsetWidth;
+            document.getElementById("emojiDisplay").style.animation = 'bounceIn 0.5s';
+            
+            const optionsArea = document.getElementById("optionsArea");
+            optionsArea.innerHTML = "";
+            const shuffledOptions = shuffle([...q.options]);
+            shuffledOptions.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = opt;
+                btn.onclick = () => selectOption(btn, opt, q.char);
+                optionsArea.appendChild(btn);
+            });
+            
+            document.getElementById("feedback").classList.remove("show");
+            document.getElementById("nextBtn").classList.remove("show");
+            document.querySelectorAll(".star").forEach(s => s.classList.remove("earned"));
+            canClick = true;
+        }
+
+        function playAudio() {
+            const q = currentQuestions[currentIndex];
+            const utterance = new SpeechSynthesisUtterance(q.char);
+            utterance.lang = "zh-CN";
+            utterance.rate = 0.7;
+            utterance.pitch = 1.3;
+            speechSynthesis.speak(utterance);
+        }
+
+        function selectOption(btn, selected, correct) {
+            if (!canClick) return;
+            canClick = false;
+            
+            const isCorrect = selected === correct;
+            const allBtns = document.querySelectorAll(".option-btn");
+            
+            if (isCorrect) {
+                btn.classList.add("correct");
+                score += 10 + streak * 3;
+                streak++;
+                document.getElementById("score").textContent = score;
+                document.getElementById("streak").textContent = streak;
+                
+                const feedback = document.getElementById("feedback");
+                feedback.className = "feedback show good";
+                feedback.querySelector(".emoji").textContent = ["🎉", "🌟", "✨", "💯"][Math.floor(Math.random() * 4)];
+                feedback.querySelector(".message").textContent = `正确！这是"${correct}"！`;
+                
+                const stars = feedback.querySelectorAll(".star");
+                stars.forEach((star, i) => setTimeout(() => star.classList.add("earned"), i * 200));
+            } else {
+                btn.classList.add("wrong");
+                streak = 0;
+                document.getElementById("streak").textContent = streak;
+                
+                // 显示正确答案
+                allBtns.forEach(b => {
+                    if (b.textContent === correct) b.classList.add("correct");
+                });
+                
+                const feedback = document.getElementById("feedback");
+                feedback.className = "feedback show bad";
+                feedback.querySelector(".emoji").textContent = "💪";
+                feedback.querySelector(".message").textContent = `不对哦，是"${correct}"`;
+                
+                setTimeout(() => {
+                    document.getElementById("nextBtn").classList.add("show");
+                }, 1000);
+                return;
+            }
+            
+            document.getElementById("nextBtn").classList.add("show");
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex >= currentQuestions.length) {
+                showComplete();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showComplete() {
+            document.getElementById("gameArea").style.display = "none";
+            document.getElementById("finalScore").textContent = score;
+            document.getElementById("learnedCount").textContent = currentQuestions.length;
+            document.getElementById("completeScreen").classList.add("show");
+        }
+
+        function restartGame() {
+            initGame();
+        }
+        
+        function goBack() {
+            const gameResult = {
+                type: 'gameComplete',
+                completed: true,
+                success: true,
+                gameIndex: currentGame,
+                score: score,
+                timestamp: Date.now()
+            };
+            sessionStorage.setItem('gameResult', JSON.stringify(gameResult));
+            window.location.href = '../student_today_tasks.html';
+        }
+
+        initGame();
+    </script>
+</body>
+</html>

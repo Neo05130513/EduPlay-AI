@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang=zh-CN>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>仓库整理</title>
+<style>body{
+margin:0;
+font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+background:linear-gradient(#19142c,#2a1f45);
+color:#fff8ee}
+.a{
+max-width:420px;
+margin:auto;
+padding:14px}
+.c{
+margin-top:12px;
+background:rgba(34,27,56,.93);
+border:1px solid rgba(255,255,255,.12);
+border-radius:18px;
+padding:12px}
+.h{
+display:flex;
+justify-content:space-between;
+gap:8px;
+align-items:center}
+.b,.k,.p{
+display:inline-block;
+border-radius:999px}
+.b{
+padding:6px 10px;
+background:rgba(255,255,255,.08);
+color:#ffc857;
+font-size:12px}
+.k{
+padding:4px 8px;
+background:rgba(115,247,255,.08);
+color:#73f7ff;
+font-size:11px}
+h1{
+margin:8px 0 0;
+font-size:24px}
+h2{
+margin:0;
+font-size:16px}
+.s,.m,.ln,.z small{
+color:#d4cae7;
+font-size:12px;
+line-height:1.45}
+.hero{
+background:linear-gradient(135deg,rgba(255,200,87,.14),rgba(115,247,255,.08))}
+.top,.row,.zh{
+display:flex;
+justify-content:space-between;
+gap:8px;
+align-items:center}
+.fx,.av,.d,.zi,.lamp,.it,.sl,.tile{
+display:flex;
+align-items:center;
+justify-content:center}
+.fx{
+width:64px;
+height:64px;
+border-radius:18px;
+background:#36295b;
+font-size:32px}
+.st,.stds,.rs,.repair{
+display:grid;
+gap:8px}
+.st{
+grid-template-columns:repeat(4,1fr);
+margin-top:10px}
+.stds,.rs{
+grid-template-columns:repeat(3,1fr)}
+.repair{
+grid-template-columns:repeat(4,1fr);
+margin-top:10px}
+.box,.std,.it,.z,.rc,.tile{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+border-radius:14px;
+padding:8px;
+text-align:center}
+.box b,.rc b{
+display:block;
+color:#73f7ff}
+.box span,.std span,.it span,.z small,.tile span{
+display:block;
+color:#d4cae7;
+font-size:10px}
+.tr,.ss,.rw{
+display:flex;
+gap:6px;
+flex-wrap:wrap}
+.d{
+flex:1;
+height:28px;
+border-radius:10px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+font-size:12px;
+color:#d4cae7}
+.d.on{
+background:rgba(255,200,87,.14);
+color:#ffc857}
+.d.ok{
+background:rgba(141,240,171,.12);
+color:#8df0ab}
+.stage{
+display:flex;
+gap:10px;
+margin-top:10px}
+.lamp{
+width:36px;
+height:36px;
+border-radius:12px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08)}
+.lamp.on{
+background:rgba(255,200,87,.18);
+border-color:rgba(255,200,87,.4)}
+.tile{
+min-height:56px;
+flex-direction:column;
+gap:4px;
+background:rgba(255,255,255,.04)}
+.tile b{
+font-size:18px;
+color:#8a84a3}
+.tile.on{
+border-color:rgba(255,200,87,.45);
+background:rgba(255,200,87,.12)}
+.tile.on b{
+color:#ffc857}
+.tile.done{
+border-color:rgba(141,240,171,.45);
+background:rgba(141,240,171,.12)}
+.tile.done b{
+color:#8df0ab}
+.std{
+cursor:pointer}
+.std.off{
+opacity:.35;
+pointer-events:none}
+.std.on{
+border-color:rgba(255,200,87,.5)}
+.std em,.it em{
+display:block;
+font-style:normal}
+.std em{
+font-size:20px}
+.it em{
+font-size:24px}
+.pt{
+display:flex;
+gap:10px}
+.av{
+width:40px;
+height:40px;
+border-radius:12px;
+background:linear-gradient(135deg,#ff9a7a,#ffc857);
+font-size:22px;
+flex:none}
+.ly{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px}
+.t{
+font-size:11px;
+color:#73f7ff;
+margin-bottom:6px}
+.its{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:8px}
+.it{
+min-height:72px;
+cursor:grab;
+flex-direction:column}
+.it.on{
+border-color:#73f7ff}
+.it.off{
+opacity:.35;
+pointer-events:none}
+.it.drag{
+opacity:.55}
+.zs{
+display:flex;
+flex-direction:column;
+gap:8px}
+.z{
+min-height:98px;
+border-style:dashed;
+cursor:pointer}
+.z.hot{
+border-color:#73f7ff;
+background:rgba(115,247,255,.08)}
+.z.ok{
+outline:2px solid #8df0ab}
+.z.bad{
+outline:2px solid #ff9a7a}
+.zi{
+width:28px;
+height:28px;
+border-radius:10px;
+background:rgba(255,255,255,.08)}
+.sl{
+min-width:34px;
+height:34px;
+border-radius:10px;
+padding:0 8px;
+background:rgba(255,255,255,.08);
+font-size:17px}
+.btn{
+flex:1;
+border:none;
+border-radius:12px;
+padding:10px;
+color:#fff8ee;
+font-weight:700}
+.g{
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.1)}
+.pbtn{
+background:linear-gradient(135deg,#ffb347,#ff7b63)}
+#r,#n,#done{
+display:none}
+.show{
+display:block!important}
+.ln{
+margin-top:8px;
+padding:10px;
+border-radius:12px;
+background:rgba(115,247,255,.08)}
+.done{
+text-align:center}
+.done .big{
+font-size:52px}
+.p{
+padding:7px 10px;
+background:rgba(255,255,255,.08);
+font-size:12px;
+margin:6px 4px 0}
+.to{
+position:fixed;
+left:50%;
+bottom:14px;
+transform:translateX(-50%) translateY(20px);
+width:calc(100% - 24px);
+max-width:396px;
+background:rgba(17,15,28,.96);
+border:1px solid rgba(255,255,255,.12);
+border-radius:14px;
+padding:11px 13px;
+font-size:13px;
+opacity:0;
+pointer-events:none;
+transition:.2s}
+.to.show{
+opacity:1;
+transform:translateX(-50%) translateY(0)}
+@media(max-width:390px){
+.ly,.stds,.rs,.st,.repair{
+grid-template-columns:1fr}
+}
+</style>
+<body>
+<div class=a>
+<div class='c hero'>
+<div class=top>
+<div>
+<div class=b>📦 拖拽多关卡 Demo</div>
+<h1>星光仓库整理</h1>
+<div class=s>拖拽物品整理仓库，4 关逐步修复，最后完成整库复习。</div>
+</div>
+<div class=fx>🦊</div>
+</div>
+<div class=st>
+<div class=box>
+<b id=count>0/6</b>
+<span>已整理</span>
+</div>
+<div class=box>
+<b id=combo>0</b>
+<span>连放</span>
+</div>
+<div class=box>
+<b id=state>灰扑扑</b>
+<span>仓库</span>
+</div>
+<div class=box>
+<b id=lv>1/4</b>
+<span>关卡</span>
+</div>
+</div>
+</div>
+<div class=c>
+<div class=h>
+<h2>关卡轨道</h2>
+<div class=k id=phase>第1关</div>
+</div>
+<div class=tr id=tr>
+</div>
+<div class=stage>
+<div class=lamp id=lamp>💡</div>
+<div>
+<b id=stt>散乱角落</b>
+<div class=s id=stx>先把角落里最容易分的物品收整齐。</div>
+</div>
+</div>
+<div class=repair id=repair>
+<div class='tile on'>
+<b>🧹</b>
+<span>清理地面</span>
+</div>
+<div class=tile>
+<b>🪵</b>
+<span>修好货架</span>
+</div>
+<div class=tile>
+<b>📦</b>
+<span>装上分类箱</span>
+</div>
+<div class=tile>
+<b>🏮</b>
+<span>点亮整库</span>
+</div>
+</div>
+</div>
+<div class=c>
+<div class=h>
+<h2>伙伴提示</h2>
+<div class=k id=rule>未开始</div>
+</div>
+<div class=pt>
+<div class=av>✨</div>
+<div>
+<b>小星狸</b>
+<div class=s id=msg>把物品拖到对应区域里试试看，也可以点一下物品再点区域。</div>
+</div>
+</div>
+</div>
+<div class=c>
+<div class=h>
+<h2>选择整理标准</h2>
+<div class=k id=goal>先选标准</div>
+</div>
+<div class=stds id=stds>
+</div>
+</div>
+<div class=c>
+<div class=h>
+<h2>整理区</h2>
+<div class=k id=lesson>
+</div>
+</div>
+<div class=ly>
+<div>
+<div class=t>待整理物品</div>
+<div class=its id=its>
+</div>
+</div>
+<div>
+<div class=t>收纳区</div>
+<div class=zs id=zs>
+</div>
+</div>
+</div>
+<div class=row style='margin-top:10px'>
+<button class='btn g' id=reset>重来</button>
+<button class='btn pbtn' id=finish>查看结果</button>
+</div>
+<div id=n>
+<div class=row style='margin-top:10px'>
+<button class='btn g' id=replay>重玩本关</button>
+<button class='btn pbtn' id=next>下一关</button>
+</div>
+</div>
+</div>
+<div class=c id=r>
+<div class=h>
+<h2>整理结果</h2>
+<div class=k>观察一下</div>
+</div>
+<div class=rs id=rs>
+</div>
+<div class=ln id=ln>
+</div>
+<div class=row style='margin-top:10px'>
+<button class='btn g' id=retry>再整理一遍</button>
+<button class='btn pbtn' id=pass>确认过关</button>
+</div>
+</div>
+<div class='c done' id=done>
+<div class=big>🏮</div>
+<h2>仓库全亮起来啦！</h2>
+<div class=m>你已经连续完成 4 关整理任务，地面清了、货架亮了、分类箱装好了，整个仓库终于恢复了秩序。复习不是重做题，而是在新局面里再次用到同样的能力。</div>
+<div>
+<span class=p>🪄 星灯货架</span>
+<span class=p>🌟 繁荣度+4</span>
+<span class=p>📚 先定标准再分类</span>
+</div>
+<div class=row style='margin-top:10px'>
+<button class='btn g' id=restart>从第1关再玩</button>
+<button class='btn pbtn' id=backToTasks>返回任务页，继续第3关复盘</button>
+</div>
+</div>
+</div>
+<div class=to id=to>
+</div>
+<script>const STD={
+use:{
+e:'🧰',t:'按用途分',d:'玩/学习/生活',z:[['toy','玩具区','🧸'],['study','学习用品区','✏️'],['life','生活用品区','🧺']]}
+,color:{
+e:'🌈',t:'按颜色分',d:'黄/绿/蓝',z:[['yellow','金黄区','🟡'],['green','青绿区','🟢'],['blue','湛蓝区','🔵']]}
+,shape:{
+e:'🔷',t:'按形状分',d:'圆/长/方',z:[['round','圆圆区','⚪'],['long','长长区','📏'],['block','方方区','🟫']]}
+}
+;
+const ALL=[['ball','小皮球','⚽','yellow','round','toy'],['blocks','积木盒','🧱','green','block','toy'],['toyCar','小汽车','🚗','blue','block','toy'],['pencil','铅笔','✏️','yellow','long','study'],['ruler','直尺','📏','green','long','study'],['notebook','练习本','📘','blue','block','study'],['umbrella','小雨伞','☂️','blue','long','life'],['towel','毛巾卷','🧻','yellow','round','life'],['lunchBox','便当盒','🍱','green','block','life']];
+const LV=[{
+n:'引导关',s:['use'],i:['ball','pencil','umbrella','blocks','ruler','lunchBox'],m:'先学会按用途分，把最容易看出来的 6 件物品整理好。',g:'学会先定标准',st:'散乱角落',x:'先把角落里最容易分的物品收整齐。',l:'💡'}
+,{
+n:'熟悉关',s:['color'],i:['ball','pencil','notebook','ruler','umbrella','lunchBox'],m:'这次换成按颜色分，同样仓库会出现不同结果。',g:'感受标准改变',st:'点亮货架',x:'颜色灯亮起来了，试试按颜色整理。',l:'🟡'}
+,{
+n:'变化关',s:['shape'],i:['ball','towel','pencil','umbrella','blocks','notebook'],m:'现在按形状分，开始注意圆、长、方的区别。',g:'观察外形差别',st:'形状箱上线',x:'新箱子出现了，外形也能成为标准。',l:'🔷'}
+,{
+n:'复习关',s:['use','color','shape'],i:['ball','blocks','toyCar','pencil','ruler','notebook','umbrella','towel','lunchBox'],m:'最后一关自己选标准，完整整理整个仓库。',g:'复习并换策略',st:'整库修复',x:'现在整理整个仓库，选你最想用的标准。',l:'🏮'}
+];
+let lv=0,cur=null,P={
+}
+,sel=null,combo=0,ok=[],drag='',tm=null;
+const $=x=>document.getElementById(x),L=()=>LV[lv],items=()=>ALL.filter(a=>L().i.includes(a[0]));
+function init(){
+trk();
+bstd();
+pick(L().s[0],1)}
+function trk(){
+$('tr').innerHTML=LV.map((x,i)=>`<div class='d ${
+ok.includes(i)?'ok':i==lv?'on':''}
+'>${
+i+1}
+</div>`).join('');
+$('lv').textContent=`${
+lv+1}
+/4`;
+$('phase').textContent=`第${
+lv+1}
+关`;
+$('lesson').textContent=L().n;
+$('goal').textContent=L().g;
+$('msg').textContent=L().m;
+$('stt').textContent=L().st;
+$('stx').textContent=L().x;
+$('lamp').textContent=L().l;
+$('lamp').className='lamp'+(ok.includes(lv)?' on':'');
+$('repair').innerHTML=['🧹|清理地面','🪵|修好货架','📦|装上分类箱','🏮|点亮整库'].map((x,i)=>{
+let parts=x.split('|');
+let cls=ok.includes(i)?'tile done':i===lv?'tile on':'tile';
+return `<div class='${
+cls}
+'>
+<b>${
+parts[0]}
+</b>
+<span>${
+parts[1]}
+</span>
+</div>`}
+).join('');
+$('n').classList.remove('show');
+$('r').classList.remove('show')}
+function bstd(){
+$('stds').innerHTML=Object.entries(STD).map(([k,s])=>`<button class='std ${
+cur&&cur.id==k?'on':''}
+ ${
+L().s.includes(k)?'':'off'}
+' data-i='${
+k}
+'>
+<em>${
+s.e}
+</em>
+<b>${
+s.t}
+</b>
+<span>${
+s.d}
+</span>
+</button>`).join('');
+document.querySelectorAll('.std').forEach(b=>b.onclick=()=>L().s.includes(b.dataset.i)&&pick(b.dataset.i))}
+function pick(id,s){
+cur={
+id,...STD[id]}
+;
+P={
+}
+;
+sel='';
+combo=0;
+$('combo').textContent=0;
+$('rule').textContent=cur.t;
+$('state').textContent='亮一点';
+bstd();
+rit();
+rzo();
+sts();
+if(!s)tt('已切换到：'+cur.t)}
+function rit(){
+$('its').innerHTML=items().map(a=>`<div class='it ${
+P[a[0]]?'off':''}
+ ${
+sel==a[0]?'on':''}
+' data-i='${
+a[0]}
+' draggable='true'>
+<em>${
+a[2]}
+</em>
+<b>${
+a[1]}
+</b>
+<span>${
+a[0]}
+</span>
+</div>`).join('');
+document.querySelectorAll('.it').forEach(e=>{
+let id=e.dataset.i;
+if(!P[id]){
+e.onclick=()=>{
+sel=id;
+$('msg').textContent='你选中了'+items().find(a=>a[0]==id)[1]+'，看看它该去哪里。';
+rit()}
+;
+e.ondragstart=v=>{
+drag=id;
+e.classList.add('drag');
+v.dataTransfer.setData('text/plain',id)}
+;
+e.ondragend=()=>{
+drag='';
+e.classList.remove('drag')}
+}
+});
+}
+function rzo(){
+if(!cur){
+$('zs').innerHTML='';
+return}
+$('zs').innerHTML=cur.z.map(z=>{
+let ar=items().filter(a=>P[a[0]]==z[0]);
+return`<div class='z' data-z='${
+z[0]}
+'>
+<div class=zh>
+<div class=zi>${
+z[2]}
+</div>
+<div>
+<b>${
+z[1]}
+</b>
+<small>${
+z[0]}
+</small>
+</div>
+</div>
+<div class=ss>${
+ar.length?ar.map(a=>`<div class=sl>${
+a[2]}
+</div>`).join(''):'<div class=s>拖进这里</div>'}
+</div>
+</div>`}
+).join('');
+document.querySelectorAll('.z').forEach(z=>{
+z.onclick=()=>sel&&put(sel,z.dataset.z,z);
+z.ondragover=e=>{
+e.preventDefault();
+z.classList.add('hot')}
+;
+z.ondragleave=()=>z.classList.remove('hot');
+z.ondrop=e=>{
+e.preventDefault();
+z.classList.remove('hot');
+put(drag||e.dataTransfer.getData('text/plain'),z.dataset.z,z)}
+}
+)}
+function put(id,z,el){
+let a=items().find(x=>x[0]==id),k=cur.id=='use'?5:cur.id=='color'?3:4;
+if(!a||P[id])return;
+if(a[k]==z){
+P[id]=z;
+sel='';
+combo++;
+el.classList.add('ok');
+setTimeout(()=>el.classList.remove('ok'),240);
+$('msg').textContent=items().length-Object.keys(P).length?`${
+a[1]}
+ 放好了，还剩 ${
+items().length-Object.keys(P).length}
+ 件。`:'这一关的物品都整理好了！';
+tt('放对啦！')}
+else{
+combo=0;
+el.classList.add('bad');
+setTimeout(()=>el.classList.remove('bad'),240);
+$('msg').textContent='再看看 '+a[1]+'，想想这关是按什么来分。';
+tt('这格不太适合它。')}
+rit();
+rzo();
+sts()}
+function sts(){
+let n=Object.keys(P).length,t=items().length;
+$('count').textContent=`${
+n}
+/${
+t}
+`;
+$('combo').textContent=combo;
+$('state').textContent=n==0?'灰扑扑':n<t?'亮一点':'闪闪发亮'}
+function show(){
+if(Object.keys(P).length!=items().length){
+tt('还有物品没整理完。');
+return}
+let c=cur.z.map(z=>({
+n:z[1],e:z[2],k:items().filter(a=>P[a[0]]==z[0]).length}
+));
+$('rs').innerHTML=c.map(x=>`<div class=rc>
+<b>${
+x.k}
+</b>
+<div>${
+x.e}
+${
+x.n}
+</div>
+</div>`).join('');
+let mx=Math.max(...c.map(x=>x.k)),mn=Math.min(...c.map(x=>x.k));
+$('ln').textContent=`这一关整理完成：最多是 ${
+c.filter(x=>x.k==mx).map(x=>x.n).join('、')}
+，最少是 ${
+c.filter(x=>x.k==mn).map(x=>x.n).join('、')}
+。`;
+$('r').classList.add('show');
+$('msg').textContent='这一关已经整理清楚了，确认过关后继续推进。';
+tt('结果出来啦。')}
+function reset(ch){
+P={
+}
+;
+sel='';
+combo=0;
+$('combo').textContent=0;
+$('r').classList.remove('show');
+$('done').classList.remove('show');
+$('state').textContent='灰扑扑';
+if(ch)pick(L().s[0],1);
+rit();
+rzo();
+sts();
+$('msg').textContent=L().m}
+function pass(){
+if(!ok.includes(lv))ok.push(lv);
+trk();
+$('lamp').classList.add('on');
+tt('修复完成！仓库又亮起了一块。');
+if(lv==LV.length-1){
+$('done').classList.add('show');
+$('msg').textContent='最后一关也完成啦！整个仓库已经恢复秩序。'}
+else{
+$('n').classList.add('show');
+$('msg').textContent='这关通过了，仓库又修好了一部分，准备去下一关看看新的整理规则吧。'}
+}
+function next(){
+if(lv<LV.length-1){
+lv++;
+cur=null;
+trk();
+bstd();
+pick(L().s[0],1)}
+}
+function restart(){
+lv=0;
+ok=[];
+cur=null;
+trk();
+bstd();
+pick(L().s[0],1);
+$('done').classList.remove('show')}
+function tt(t){
+clearTimeout(tm);
+$('to').textContent=t;
+$('to').classList.add('show');
+tm=setTimeout(()=>$('to').classList.remove('show'),1700)}
+function backToTasks(){
+const p=new URLSearchParams(window.location.search);
+const ret=p.get('return');
+if(ret){
+const u=new URL(ret,window.location.href);
+const subject=p.get('subject');
+const lesson=p.get('lesson');
+const resumeStage=p.get('resumeStage');
+const autostart=p.get('autostart');
+if(subject)u.searchParams.set('subject',subject);
+if(lesson)u.searchParams.set('lesson',lesson);
+if(resumeStage)u.searchParams.set('resumeStage',resumeStage);
+if(autostart)u.searchParams.set('autostart',autostart);
+window.location.href=u.toString();
+return}
+window.location.href='../student_today_tasks.html'}
+$('reset').onclick=()=>reset(0);
+$('finish').onclick=show;
+$('retry').onclick=()=>reset(0);
+$('pass').onclick=pass;
+$('replay').onclick=()=>reset(1);
+$('next').onclick=next;
+$('restart').onclick=restart;
+$('backToTasks').onclick=backToTasks;
+init()</script>

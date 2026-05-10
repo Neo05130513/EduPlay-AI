@@ -1,0 +1,435 @@
+{
+  "stage": "小学",
+  "subject": "数学",
+  "version": "人教版",
+  "grade": "一年级",
+  "term": "下册",
+  "textbook_path": "教材/小学/2.小学数学电子版教材（人教版）/2.小学数学一年级（下）册（人教版）/2.（根据2022年版课程标准修订）义务教育教科书·数学一年级下册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "概念理解",
+      "计算训练",
+      "问题解决",
+      "整理复习"
+    ],
+    "recommended_mechanics": [
+      "技能卡构筑",
+      "双时空任务",
+      "轻量Roguelike任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按知识点布置",
+      "按题型布置",
+      "按分层难度布置"
+    ],
+    "parent_actions": [
+      "口算陪练",
+      "生活应用提问",
+      "错题回顾"
+    ],
+    "grade_stage": "lower"
+  },
+  "modules": [
+    {
+      "index": 1,
+      "title": "第一单元",
+      "lesson_count": 0,
+      "lessons": []
+    },
+    {
+      "index": 2,
+      "title": "第二单元",
+      "lesson_count": 2,
+      "lessons": [
+        "数量间的加减关系",
+        "认识平面图形"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "第三单元",
+      "lesson_count": 1,
+      "lessons": [
+        "100以内的口算加、减法"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "第四单元",
+      "lesson_count": 1,
+      "lessons": [
+        "20以内的退位减法"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "第五单元",
+      "lesson_count": 1,
+      "lessons": [
+        "100以内数的认识"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "第六单元",
+      "lesson_count": 1,
+      "lessons": [
+        "100以内的笔算加、减法"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "第七单元",
+      "lesson_count": 1,
+      "lessons": [
+        "欢乐购物街"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "第八单元",
+      "lesson_count": 1,
+      "lessons": [
+        "复习与关联"
+      ]
+    }
+  ],
+  "task_cards": [
+    {
+      "task_id": "数学-一年级-下册-M01-L01",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "第一单元",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“第一单元”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M02-L01",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "数量间的加减关系",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "计算"
+      ],
+      "completion_signal": "完成“数量间的加减关系”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M02-L02",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "认识平面图形",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "计算连击",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "图形",
+        "测量"
+      ],
+      "completion_signal": "完成“认识平面图形”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M03-L01",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "100以内的口算加、减法",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "计算"
+      ],
+      "completion_signal": "完成“100以内的口算加、减法”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M04-L01",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "20以内的退位减法",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "计算"
+      ],
+      "completion_signal": "完成“20以内的退位减法”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M05-L01",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "100以内数的认识",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“100以内数的认识”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M06-L01",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "100以内的笔算加、减法",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "计算"
+      ],
+      "completion_signal": "完成“100以内的笔算加、减法”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M07-L01",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "欢乐购物街",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "概念"
+      ],
+      "completion_signal": "完成“欢乐购物街”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "数学-一年级-下册-M08-L01",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "复习与关联",
+      "subject": "数学",
+      "grade": "一年级",
+      "term": "下册",
+      "difficulty": "L1",
+      "session_minutes": 12,
+      "knowledge_focus": [
+        "概念理解",
+        "计算训练"
+      ],
+      "task_type": "概念唤醒",
+      "game_mechanics": [
+        "技能卡构筑",
+        "双时空任务"
+      ],
+      "teacher_actions": [
+        "按知识点布置",
+        "按题型布置"
+      ],
+      "parent_actions": [
+        "口算陪练",
+        "生活应用提问"
+      ],
+      "presentation": [
+        "大图标引导",
+        "短回合反馈",
+        "语音/动画优先"
+      ],
+      "tags": [
+        "复习"
+      ],
+      "completion_signal": "完成“复习与关联”对应的核心学习任务并获得即时反馈"
+    }
+  ]
+}

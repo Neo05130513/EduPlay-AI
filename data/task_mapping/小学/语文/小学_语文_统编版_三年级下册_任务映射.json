@@ -1,0 +1,2203 @@
+{
+  "stage": "小学",
+  "subject": "语文",
+  "version": "统编版",
+  "grade": "三年级",
+  "term": "下册",
+  "textbook_path": "教材/小学/1.小学语文电子版教材（统编版）/6.小学语文三年级（下）册（统编版）/6.（根据2022年版课程标准修订）义务教育教科书·语文三年级下册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "识字写字",
+      "朗读积累",
+      "阅读理解",
+      "表达迁移"
+    ],
+    "recommended_mechanics": [
+      "知识沙盒城市",
+      "AI学习分身",
+      "双时空任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按单课布置",
+      "按单元布置",
+      "按课型筛选布置"
+    ],
+    "parent_actions": [
+      "亲子共读",
+      "朗读打卡",
+      "复述陪练"
+    ],
+    "grade_stage": "middle"
+  },
+  "modules": [
+    {
+      "index": 1,
+      "title": "第一单元",
+      "lesson_count": 10,
+      "lessons": [
+        "1 古诗三首",
+        "惠崇春江晚景",
+        "绝句",
+        "三衢道中",
+        "2 燕子",
+        "3 荷花",
+        "4* 昆虫备忘录",
+        "口语交际：春游去哪里",
+        "习作：我的植物朋友",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "第二单元",
+      "lesson_count": 8,
+      "lessons": [
+        "5 守株待兔",
+        "6 会摇尾巴的狼",
+        "7 鹿角和鹿腿",
+        "8* 池子与河流",
+        "口语交际：劝告",
+        "习作：看图画，写一写",
+        "语文园地",
+        "快乐读书吧：小故事大道理"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "第三单元",
+      "lesson_count": 5,
+      "lessons": [
+        "9 海底世界",
+        "10 石蜂",
+        "11* 小虾",
+        "习作：我做了一项小实验",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "第四单元",
+      "lesson_count": 9,
+      "lessons": [
+        "12 古诗三首",
+        "元日",
+        "清明",
+        "九月九日忆山东兄弟",
+        "13 纸的发明",
+        "14 赵州桥",
+        "15* 一幅名扬中外的画",
+        "专题学习活动 中华传统节日",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "第五单元",
+      "lesson_count": 5,
+      "lessons": [
+        "16 胡萝卜先生的长胡子",
+        "17 我变成了一棵树",
+        "习作：奇妙的想象",
+        "一支铅笔的梦想",
+        "尾巴它有一只猫"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "第六单元",
+      "lesson_count": 7,
+      "lessons": [
+        "18 童年的水墨画",
+        "19 肥皂泡",
+        "20 灰雀",
+        "21* 我不能失信",
+        "口语交际：应该怎样安排座位",
+        "习作：身边那些有特点的人",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "第七单元",
+      "lesson_count": 5,
+      "lessons": [
+        "22 火烧云",
+        "23 暴风雨来临之前",
+        "24 我们奇妙的世界",
+        "习作：国宝大熊猫",
+        "语文园地"
+      ]
+    },
+    {
+      "index": 8,
+      "title": "第八单元",
+      "lesson_count": 6,
+      "lessons": [
+        "25 慢性子裁缝和急性子顾客",
+        "26 漏",
+        "27* 枣核",
+        "口语交际：趣味故事会",
+        "习作：这样想象真有趣",
+        "语文园地"
+      ]
+    }
+  ],
+  "task_cards": [
+    {
+      "task_id": "语文-三年级-下册-M01-L01",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "1 古诗三首",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“1 古诗三首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L02",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "惠崇春江晚景",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“惠崇春江晚景”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L03",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "绝句",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“绝句”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L04",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "三衢道中",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“三衢道中”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L05",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "2 燕子",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“2 燕子”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L06",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "3 荷花",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“3 荷花”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L07",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "4* 昆虫备忘录",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“4* 昆虫备忘录”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L08",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "口语交际：春游去哪里",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：春游去哪里”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L09",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "习作：我的植物朋友",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：我的植物朋友”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M01-L10",
+      "module_index": 1,
+      "module_title": "第一单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L01",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "5 守株待兔",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“5 守株待兔”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L02",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "6 会摇尾巴的狼",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“6 会摇尾巴的狼”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L03",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "7 鹿角和鹿腿",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“7 鹿角和鹿腿”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L04",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "8* 池子与河流",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“8* 池子与河流”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L05",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "口语交际：劝告",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：劝告”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L06",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "习作：看图画，写一写",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：看图画，写一写”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L07",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M02-L08",
+      "module_index": 2,
+      "module_title": "第二单元",
+      "lesson_title": "快乐读书吧：小故事大道理",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读",
+        "拓展"
+      ],
+      "completion_signal": "完成“快乐读书吧：小故事大道理”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M03-L01",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "9 海底世界",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“9 海底世界”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M03-L02",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "10 石蜂",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“10 石蜂”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M03-L03",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "11* 小虾",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“11* 小虾”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M03-L04",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "习作：我做了一项小实验",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：我做了一项小实验”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M03-L05",
+      "module_index": 3,
+      "module_title": "第三单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L01",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "12 古诗三首",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“12 古诗三首”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L02",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "元日",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“元日”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L03",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "清明",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“清明”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L04",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "九月九日忆山东兄弟",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“九月九日忆山东兄弟”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L05",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "13 纸的发明",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“13 纸的发明”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L06",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "14 赵州桥",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“14 赵州桥”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L07",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "15* 一幅名扬中外的画",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“15* 一幅名扬中外的画”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L08",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "专题学习活动 中华传统节日",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“专题学习活动 中华传统节日”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M04-L09",
+      "module_index": 4,
+      "module_title": "第四单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M05-L01",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "16 胡萝卜先生的长胡子",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“16 胡萝卜先生的长胡子”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M05-L02",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "17 我变成了一棵树",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“17 我变成了一棵树”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M05-L03",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "习作：奇妙的想象",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：奇妙的想象”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M05-L04",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "一支铅笔的梦想",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“一支铅笔的梦想”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M05-L05",
+      "module_index": 5,
+      "module_title": "第五单元",
+      "lesson_title": "尾巴它有一只猫",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“尾巴它有一只猫”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L01",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "18 童年的水墨画",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“18 童年的水墨画”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L02",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "19 肥皂泡",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“19 肥皂泡”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L03",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "20 灰雀",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“20 灰雀”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L04",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "21* 我不能失信",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“21* 我不能失信”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L05",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "口语交际：应该怎样安排座位",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：应该怎样安排座位”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L06",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "习作：身边那些有特点的人",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：身边那些有特点的人”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M06-L07",
+      "module_index": 6,
+      "module_title": "第六单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M07-L01",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "22 火烧云",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“22 火烧云”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M07-L02",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "23 暴风雨来临之前",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“23 暴风雨来临之前”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M07-L03",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "24 我们奇妙的世界",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“24 我们奇妙的世界”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M07-L04",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "习作：国宝大熊猫",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：国宝大熊猫”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M07-L05",
+      "module_index": 7,
+      "module_title": "第七单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M08-L01",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "25 慢性子裁缝和急性子顾客",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "朗读闯关",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“25 慢性子裁缝和急性子顾客”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M08-L02",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "26 漏",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "词句配对",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“26 漏”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M08-L03",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "27* 枣核",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "阅读问答",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "阅读"
+      ],
+      "completion_signal": "完成“27* 枣核”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M08-L04",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "口语交际：趣味故事会",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "口语"
+      ],
+      "completion_signal": "完成“口语交际：趣味故事会”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M08-L05",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "习作：这样想象真有趣",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "表达",
+        "写作"
+      ],
+      "completion_signal": "完成“习作：这样想象真有趣”对应的核心学习任务并获得即时反馈"
+    },
+    {
+      "task_id": "语文-三年级-下册-M08-L06",
+      "module_index": 8,
+      "module_title": "第八单元",
+      "lesson_title": "语文园地",
+      "subject": "语文",
+      "grade": "三年级",
+      "term": "下册",
+      "difficulty": "L2",
+      "session_minutes": 15,
+      "knowledge_focus": [
+        "识字写字",
+        "朗读积累"
+      ],
+      "task_type": "表达任务",
+      "game_mechanics": [
+        "知识沙盒城市",
+        "AI学习分身"
+      ],
+      "teacher_actions": [
+        "按单课布置",
+        "按单元布置"
+      ],
+      "parent_actions": [
+        "亲子共读",
+        "朗读打卡"
+      ],
+      "presentation": [
+        "任务分步提示",
+        "即时纠错反馈",
+        "成就徽章驱动"
+      ],
+      "tags": [
+        "整合",
+        "复习"
+      ],
+      "completion_signal": "完成“语文园地”对应的核心学习任务并获得即时反馈"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "小学",
+  "subject": "音乐",
+  "version": "人教版",
+  "grade": "四年级",
+  "term": "上册",
+  "textbook_path": "教材/小学/5.小学音乐电子版教材（人教版）/7.小学音乐四年级（上）册（人教版）/7.义务教育教科书·音乐（简谱）四年级上册.pdf",
+  "mapping_version": "v0.1",
+  "design_principles": {
+    "subject_focus": [
+      "聆听感受",
+      "节奏表现",
+      "演唱参与",
+      "创编体验"
+    ],
+    "recommended_mechanics": [
+      "AI学习分身",
+      "现实联动任务",
+      "班级共建知识地图"
+    ],
+    "teacher_actions": [
+      "按歌曲布置",
+      "按节奏训练布置",
+      "按表演活动布置"
+    ],
+    "parent_actions": [
+      "家庭共唱",
+      "节奏模仿",
+      "演唱记录"
+    ],
+    "grade_stage": "middle"
+  },
+  "modules": [],
+  "task_cards": []
+}
